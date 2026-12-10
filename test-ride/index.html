@@ -825,10 +825,16 @@ f.addEventListener('submit',function(e){e.preventDefault();
 if(!checkPurchase())return;
 var out=f.querySelector('.wpcf7-response-output'),btn=f.querySelector('.wpcf7-submit');if(btn)btn.disabled=true;
 emailjs.sendForm("service_8i4jue1","template_rpnvap9",f)
-.then(function(){if(window.fbq)fbq('track','Lead');
+.then(function(){
 /* Values just entered (read before the form is reset) */
 var val=function(n){var el=f.querySelector('[name='+n+']');return ((el&&el.value)||'').trim();};
 var firstName=val('name'),lastName=val('surname'),phone=val('telephone'),model=val('model'),payment=val('payment'),situation=val('situation_pro');
+/* Pixel: always fire Lead (unchanged). Additionally fire QualifiedLeadWeb only for
+   serious buyers — paying cash, or salaried CDI — so an ad set optimised for that
+   event tells Meta to go find more people like them. Self-reported, so still judge
+   the real result on the CRM eligible-rate, not on this count. */
+if(window.fbq){fbq('track','Lead');
+if(payment==='Au comptant'||/CDI/i.test(situation))fbq('trackCustom','QualifiedLeadWeb',{payment:payment,situation:situation,model:model});}
 /* Save the request in the CRM (never blocks the confirmation screen) */
 try{if(window.bjSaveLead)bjSaveLead({nom:(firstName+' '+lastName).trim(),telephone:phone,modele:model,paiement:payment,situation_pro:situation});}catch(err){}
 /* WhatsApp message built from those values; empty fields are simply left out */
