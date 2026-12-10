@@ -773,6 +773,10 @@ src="https://www.facebook.com/tr?id=1438254284514631&ev=PageView&noscript=1"/></
 		</p>
 	</div>
 	<div class="form-group">
+		<p><span class="wpcf7-form-control-wrap" data-name="timeline"><select class="wpcf7-form-control wpcf7-select wpcf7-validates-as-required form-control" required aria-required="true" aria-invalid="false" name="timeline"><option value="">Quand comptez-vous acheter ?</option><option value="Cette semaine">Cette semaine</option><option value="Ce mois-ci">Ce mois-ci</option><option value="Dans 1 à 3 mois">Dans 1 à 3 mois</option><option value="Je me renseigne">Je me renseigne seulement</option></select></span>
+		</p>
+	</div>
+	<div class="form-group">
 		<p><span class="wpcf7-form-control-wrap" data-name="payment"><select class="wpcf7-form-control wpcf7-select form-control" aria-label="Mode de paiement" name="payment"><option value="">Comment souhaitez-vous l’acheter ?</option><option value="Au comptant">Au comptant</option><option value="Crédit à 0 %">Crédit à 0 %</option></select></span>
 		</p>
 		<p class="tr-field-error" id="trPaymentError" role="alert" hidden>Veuillez choisir comment vous souhaitez l’acheter.</p>
@@ -828,13 +832,13 @@ emailjs.sendForm("service_8i4jue1","template_rpnvap9",f)
 .then(function(){
 /* Values just entered (read before the form is reset) */
 var val=function(n){var el=f.querySelector('[name='+n+']');return ((el&&el.value)||'').trim();};
-var firstName=val('name'),lastName=val('surname'),phone=val('telephone'),model=val('model'),payment=val('payment'),situation=val('situation_pro');
-/* Pixel: always fire Lead (unchanged). Additionally fire QualifiedLeadWeb only for
-   serious buyers — paying cash, or salaried CDI — so an ad set optimised for that
-   event tells Meta to go find more people like them. Self-reported, so still judge
-   the real result on the CRM eligible-rate, not on this count. */
+var firstName=val('name'),lastName=val('surname'),phone=val('telephone'),model=val('model'),payment=val('payment'),situation=val('situation_pro'),timeline=val('timeline');
+/* Pixel: always fire Lead. Additionally fire QualifiedLeadWeb only when the buyer gave a
+   real buying timeline (anything but "Je me renseigne"), so an ad set optimised for that
+   event tells Meta to find more serious, ready-to-buy people and skip tyre-kickers.
+   Self-reported, so still judge the real result on the CRM eligible-rate, not this count. */
 if(window.fbq){fbq('track','Lead');
-if(payment==='Au comptant'||/CDI/i.test(situation))fbq('trackCustom','QualifiedLeadWeb',{payment:payment,situation:situation,model:model});}
+if(timeline&&timeline!=='Je me renseigne')fbq('trackCustom','QualifiedLeadWeb',{timeline:timeline,payment:payment,model:model});}
 /* Save the request in the CRM (never blocks the confirmation screen) */
 try{if(window.bjSaveLead)bjSaveLead({nom:(firstName+' '+lastName).trim(),telephone:phone,modele:model,paiement:payment,situation_pro:situation});}catch(err){}
 /* WhatsApp message built from those values; empty fields are simply left out */
