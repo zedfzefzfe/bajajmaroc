@@ -859,6 +859,8 @@ src="https://www.facebook.com/tr?id=1438254284514631&ev=PageView&noscript=1"/></
 var val=function(n){var el=f.querySelector('[name='+n+']');return ((el&&el.value)||'').trim();};
 var rad=function(n){var el=f.querySelector('input[name='+n+']:checked');return el?el.value:'';};
 var LAST=5,step=1,step1Saved=false,savedPhone='';
+function uuid(){if(window.crypto&&crypto.randomUUID){try{return crypto.randomUUID();}catch(e){}}var a=(window.crypto&&crypto.getRandomValues)?crypto.getRandomValues(new Uint8Array(16)):null;if(!a){a=[];for(var i=0;i<16;i++)a[i]=Math.floor(Math.random()*256);}a[6]=(a[6]&0x0f)|0x40;a[8]=(a[8]&0x3f)|0x80;var h=[];for(var j=0;j<16;j++)h.push((a[j]+0x100).toString(16).slice(1));return h[0]+h[1]+h[2]+h[3]+'-'+h[4]+h[5]+'-'+h[6]+h[7]+'-'+h[8]+h[9]+'-'+h[10]+h[11]+h[12]+h[13]+h[14]+h[15];}
+var leadId=uuid();
 var stepN=document.getElementById('stepN'),stepFill=document.getElementById('stepFill');
 var sitBox=document.getElementById('trSituation'),sitSel=document.getElementById('trSituationSelect');
 var mh=f.querySelector('[name=model]'),wm=new URLSearchParams(location.search).get('model');
@@ -877,8 +879,8 @@ var fix=(savedPhone&&val('telephone').replace(/\D/g,'')!==savedPhone.replace(/\D
 if(!done)return '⏸ Formulaire incomplet (étape '+step+'/'+LAST+')'+(parts.length?' · '+parts.join(' · '):'')+fix;
 return (tl==='Ce mois-ci'?'🔥 ':'')+parts.join(' · ')+fix;}
 function saveStep1(){if(step1Saved)return;var phone=val('telephone');if(!phone)return;step1Saved=true;savedPhone=phone;
-try{if(window.bjSaveLead)bjSaveLead({nom:val('name'),telephone:phone,modele:val('model'),note:note(false)});}catch(e){}}
-function enrich(extra){try{if(window.bjUpdateLead){var o={telephone:val('telephone'),note:note(false)};if(extra)for(var k in extra)o[k]=extra[k];bjUpdateLead(o);}}catch(e){}}
+try{if(window.bjSaveLead)bjSaveLead({id:leadId,nom:val('name'),telephone:phone,modele:val('model'),notes:note(false)});}catch(e){}}
+function enrich(){if(!step1Saved)return;try{if(window.bjFormProgress)bjFormProgress({id:leadId,notes:note(false),ville:val('ville'),paiement:rad('payment'),situation_pro:val('situation_pro')});}catch(e){}}
 function next1(){
 if(!val('model')){err('trErr1','Choisissez votre mod\u00e8le.');return;}
 if(val('name').length<2){err('trErr1','Entrez votre nom complet.');return;}
@@ -910,12 +912,12 @@ emailjs.sendForm("service_8i4jue1","template_rpnvap9",f)
 .then(function(){
 var phone=val('telephone'),model=val('model'),ville=val('ville'),pay=rad('payment'),sit=val('situation_pro');
 if(window.fbq)fbq('track','Lead');
-try{if(window.bjUpdateLead)bjUpdateLead({telephone:phone,modele:model,ville:ville,paiement:pay,situation_pro:sit,note:note(true)});}catch(e){}
-try{if(!step1Saved&&window.bjSaveLead)bjSaveLead({nom:val('name'),telephone:phone,modele:model,ville:ville,paiement:pay,situation_pro:sit,note:note(true)});}catch(e){}
+try{if(step1Saved&&window.bjFormProgress)bjFormProgress({id:leadId,notes:note(true),ville:ville,paiement:pay,situation_pro:sit});}catch(e){}
+try{if(!step1Saved&&window.bjSaveLead)bjSaveLead({id:leadId,nom:val('name'),telephone:phone,modele:model,ville:ville,paiement:pay,situation_pro:sit,notes:note(true)});}catch(e){}
 var nm=val('name'),m='Bonjour'+(nm?', je suis '+nm+'.':'.');
 if(model)m+=" Je suis intéressé(e) par la "+model+".";if(ville)m+=' Ville : '+ville+'.';if(phone)m+=' 📞 '+phone+'.';
 var wl=document.getElementById('trConfirmWa');if(wl)wl.href='https://wa.me/212632943921?text='+encodeURIComponent(m);
-f.reset();step1Saved=false;savedPhone='';if(sitBox)sitBox.hidden=true;if(mh&&wm)mh.value=wm;showStep(1);
+f.reset();step1Saved=false;savedPhone='';leadId=uuid();if(sitBox)sitBox.hidden=true;if(mh&&wm)mh.value=wm;showStep(1);
 var fields=f.querySelector('.custom-cf7-form'),done=document.getElementById('trConfirm');
 if(out){out.setAttribute('aria-hidden','true');out.style.cssText='';out.textContent='';}
 if(fields&&done){fields.hidden=true;done.hidden=false;var t=done.querySelector('.tr-confirm-title');if(t){try{t.focus({preventScroll:true});}catch(e){}}done.scrollIntoView({behavior:'smooth',block:'center'});}})
