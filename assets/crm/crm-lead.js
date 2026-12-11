@@ -97,4 +97,42 @@
       }).catch(function (err) { console.warn('CRM', err); });
     } catch (err) { console.warn('CRM', err); }
   };
+
+  // Enrich an existing lead (saved at step 1) with the qualification answers
+  // collected in the later steps. Matches the row by telephone, so no duplicate
+  // row is created. Fire-and-forget; missing columns are dropped and retried.
+  window.bjUpdateLead = function (lead) {
+    try {
+      if (SUPABASE_URL.indexOf('PASTE_') === 0 || !window.fetch) return;
+      var phone = ((lead && lead.telephone) || '').trim();
+      if (!phone) return;
+      var row = {};
+      ['modele', 'paiement', 'situation_pro', 'ville', 'contact_pref', 'note'].forEach(function (k) {
+        if (lead[k] != null && lead[k] !== '') row[k] = lead[k];
+      });
+      if (!Object.keys(row).length) return;
+      var url = SUPABASE_URL + '/rest/v1/leads?telephone=eq.' + encodeURIComponent(phone);
+      var send = function (body) {
+        return fetch(url, {
+          method: 'PATCH',
+          keepalive: true,
+          headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify(body)
+        });
+      };
+      send(row).then(function (r) {
+        if (r.ok) return;
+        return r.text().then(function (t) {
+          var changed = false;
+          ['situation_pro', 'ville', 'contact_pref', 'note', 'modele', 'paiement'].forEach(function (k) {
+            if (row[k] !== undefined && new RegExp(k).test(t)) { delete row[k]; changed = true; }
+          });
+          if (changed && Object.keys(row).length) {
+            return send(row).then(function (r2) { if (!r2.ok) r2.text().then(function (t2) { console.warn('CRM upd', r2.status, t2); }); });
+          }
+          console.warn('CRM upd', r.status, t);
+        });
+      }).catch(function (err) { console.warn('CRM upd', err); });
+    } catch (err) { console.warn('CRM upd', err); }
+  };
 })();

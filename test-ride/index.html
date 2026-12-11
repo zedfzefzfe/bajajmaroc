@@ -752,40 +752,64 @@ src="https://www.facebook.com/tr?id=1438254284514631&ev=PageView&noscript=1"/></
         
 <div class="wpcf7 no-js" id="wpcf7-f12-p10-o1" lang="" dir="ltr" data-wpcf7-id="12">
 <div class="screen-reader-response"><p role="status" aria-live="polite" aria-atomic="true"></p> <ul></ul></div>
-<form action="#" method="post" class="wpcf7-form init" aria-label="Contact form" data-status="init">
-<div class="custom-cf7-form">
-	<p class="form-title">Réservez votre essai
-	</p>
-	<div class="form-group">
-		<p><span class="wpcf7-form-control-wrap" data-name="model"><select class="wpcf7-form-control wpcf7-select wpcf7-validates-as-required form-control" required aria-required="true" aria-invalid="false" name="model"><option value="">Choisissez votre modèle</option><option value="Pulsar N125">Pulsar N125</option><option value="Pulsar N250">Pulsar N250</option><option value="Pulsar NS 400Z">Pulsar NS 400Z</option></select></span>
-		</p>
+<form action="#" method="post" novalidate class="wpcf7-form init" aria-label="Contact form" data-status="init">
+		<div class="custom-cf7-form">
+	<p class="form-title">Réservez votre essai</p>
+
+	<!-- Étape 1 — Contact (enregistré dans le CRM dès la fin de cette étape) -->
+	<div class="tr-step" data-step="1">
+		<div class="form-group">
+			<p><span class="wpcf7-form-control-wrap" data-name="model"><select class="wpcf7-form-control wpcf7-select form-control" required aria-required="true" name="model"><option value="">Choisissez votre modèle</option><option value="Pulsar N125">Pulsar N125</option><option value="Pulsar N250">Pulsar N250</option><option value="Pulsar NS 400Z">Pulsar NS 400Z</option></select></span></p>
+		</div>
+		<div class="form-group">
+			<p><span class="wpcf7-form-control-wrap" data-name="name"><input class="wpcf7-form-control wpcf7-text form-control" required aria-required="true" placeholder="Prénom" value="" type="text" name="name" maxlength="400" /></span></p>
+		</div>
+		<div class="form-group">
+			<p><span class="wpcf7-form-control-wrap" data-name="surname"><input class="wpcf7-form-control wpcf7-text form-control" required aria-required="true" placeholder="Nom" value="" type="text" name="surname" maxlength="400" /></span></p>
+		</div>
+		<div class="form-group">
+			<p><span class="wpcf7-form-control-wrap" data-name="telephone"><input class="wpcf7-form-control wpcf7-tel form-control" required aria-required="true" placeholder="Téléphone" value="" type="tel" name="telephone" maxlength="400" /></span></p>
+		</div>
+		<div class="form-group">
+			<p><button type="button" class="wpcf7-form-control btn-submit tr-next">Continuer &rarr;</button></p>
+		</div>
 	</div>
-	<div class="form-group">
-		<p><span class="wpcf7-form-control-wrap" data-name="name"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required form-control" required aria-required="true" aria-invalid="false" placeholder="Prénom" value="" type="text" name="name" /></span>
-		</p>
+
+	<!-- Étape 2 — Qualification -->
+	<div class="tr-step" data-step="2" hidden>
+		<div class="form-group">
+			<p><span class="wpcf7-form-control-wrap" data-name="joignable"><select class="wpcf7-form-control wpcf7-select form-control" required aria-required="true" name="joignable"><option value="">Êtes-vous joignable sur ce numéro ?</option><option value="Oui, par appel">Oui, par appel</option><option value="Oui, sur WhatsApp">Oui, sur WhatsApp</option><option value="Appel et WhatsApp">Appel et WhatsApp</option></select></span></p>
+		</div>
+		<div class="form-group">
+			<p><span class="wpcf7-form-control-wrap" data-name="timeline"><select class="wpcf7-form-control wpcf7-select form-control" required aria-required="true" name="timeline"><option value="">Quand comptez-vous acheter ?</option><option value="Cette semaine">Cette semaine</option><option value="Ce mois-ci">Ce mois-ci</option><option value="Dans 1 à 3 mois">Dans 1 à 3 mois</option><option value="Je me renseigne">Je me renseigne</option></select></span></p>
+		</div>
+		<div class="form-group">
+			<p><span class="wpcf7-form-control-wrap" data-name="intention"><select class="wpcf7-form-control wpcf7-select form-control" required aria-required="true" name="intention"><option value="">Que souhaitez-vous ?</option><option value="Une proposition de prix">Une proposition de prix</option><option value="Un essai (test ride)">Un essai (test ride)</option><option value="Plus d'informations">Plus d'informations</option></select></span></p>
+		</div>
+		<div class="form-group">
+			<p><span class="wpcf7-form-control-wrap" data-name="payment"><select class="wpcf7-form-control wpcf7-select form-control" aria-label="Mode de paiement" name="payment"><option value="">Au comptant ou à crédit ?</option><option value="Au comptant">Au comptant</option><option value="Crédit à 0 %">Crédit à 0 %</option></select></span></p>
+			<p class="tr-field-error" id="trPaymentError" role="alert" hidden>Veuillez choisir comment vous souhaitez l’acheter.</p>
+		</div>
+		<div class="form-group tr-situation" id="trSituation" hidden>
+			<label class="tr-optional-label" for="trSituationSelect">Votre situation professionnelle</label>
+			<p><span class="wpcf7-form-control-wrap" data-name="situation_pro"><select class="wpcf7-form-control wpcf7-select form-control" id="trSituationSelect" name="situation_pro"><option value="">— Sélectionnez —</option><option value="Salarié CDI (plus d’1 an)">Salarié CDI (plus d’1 an)</option><option value="Salarié CDD">Salarié CDD</option><option value="Auto-entrepreneur">Auto-entrepreneur</option><option value="Chef d’entreprise / Société">Chef d’entreprise / Société</option><option value="Retraité">Retraité</option><option value="Militaire / Forces auxiliaires">Militaire / Forces auxiliaires</option><option value="Secteur informel">Secteur informel</option><option value="Autre">Autre</option></select></span></p>
+			<p class="tr-field-error" id="trSituationError" role="alert" hidden>Veuillez indiquer votre situation professionnelle.</p>
+		</div>
+		<div class="form-group" style="display:flex;gap:12px;align-items:center;">
+			<button type="button" class="tr-back" style="background:transparent;border:none;color:#1e73be;font:inherit;cursor:pointer;padding:10px 0;">&larr; Retour</button>
+			<button type="button" class="wpcf7-form-control btn-submit tr-next" style="flex:1;">Continuer &rarr;</button>
+		</div>
 	</div>
-	<div class="form-group">
-		<p><span class="wpcf7-form-control-wrap" data-name="surname"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required form-control" required aria-required="true" aria-invalid="false" placeholder="Nom" value="" type="text" name="surname" /></span>
-		</p>
-	</div>
-	<div class="form-group">
-		<p><span class="wpcf7-form-control-wrap" data-name="telephone"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-tel wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-tel form-control" required aria-required="true" aria-invalid="false" placeholder="Téléphone" value="" type="tel" name="telephone" /></span>
-		</p>
-	</div>
-	<div class="form-group">
-		<p><span class="wpcf7-form-control-wrap" data-name="payment"><select class="wpcf7-form-control wpcf7-select form-control" aria-label="Mode de paiement" name="payment"><option value="">Comment souhaitez-vous l’acheter ?</option><option value="Au comptant">Au comptant</option><option value="Crédit à 0 %">Crédit à 0 %</option></select></span>
-		</p>
-		<p class="tr-field-error" id="trPaymentError" role="alert" hidden>Veuillez choisir comment vous souhaitez l’acheter.</p>
-	</div>
-	<div class="form-group tr-situation" id="trSituation" hidden>
-		<label class="tr-optional-label" for="trSituationSelect">Situation professionnelle</label>
-		<p><span class="wpcf7-form-control-wrap" data-name="situation_pro"><select class="wpcf7-form-control wpcf7-select form-control" id="trSituationSelect" name="situation_pro"><option value="">— Sélectionnez —</option><option value="Salarié CDI (plus d’1 an)">Salarié CDI (plus d’1 an)</option><option value="Salarié CDD">Salarié CDD</option><option value="Auto-entrepreneur">Auto-entrepreneur</option><option value="Chef d’entreprise / Société">Chef d’entreprise / Société</option><option value="Retraité">Retraité</option><option value="Militaire / Forces auxiliaires">Militaire / Forces auxiliaires</option><option value="Secteur informel">Secteur informel</option><option value="Autre">Autre</option></select></span>
-		</p>
-		<p class="tr-field-error" id="trSituationError" role="alert" hidden>Veuillez indiquer votre situation professionnelle.</p>
-	</div>
-	<div class="form-group">
-		<p><input class="wpcf7-form-control wpcf7-submit has-spinner btn-submit" type="submit" value="Réserver mon essai →" />
-		</p>
+
+	<!-- Étape 3 — Finale (fin = déclenche le pixel) -->
+	<div class="tr-step" data-step="3" hidden>
+		<div class="form-group">
+			<p><span class="wpcf7-form-control-wrap" data-name="ville"><input class="wpcf7-form-control wpcf7-text form-control" required aria-required="true" placeholder="Dans quelle ville êtes-vous ?" value="" type="text" name="ville" maxlength="120" /></span></p>
+		</div>
+		<div class="form-group" style="display:flex;gap:12px;align-items:center;">
+			<button type="button" class="tr-back" style="background:transparent;border:none;color:#1e73be;font:inherit;cursor:pointer;padding:10px 0;">&larr; Retour</button>
+			<input class="wpcf7-form-control wpcf7-submit has-spinner btn-submit" style="flex:1;" type="submit" value="Réserver mon essai &rarr;" />
+		</div>
 	</div>
 </div><div class="wpcf7-response-output" aria-hidden="true"></div>
 <div class="tr-confirm" id="trConfirm" hidden>
@@ -797,53 +821,59 @@ src="https://www.facebook.com/tr?id=1438254284514631&ev=PageView&noscript=1"/></
 </div>
 <script>
 (function(){var f=document.querySelector('form.wpcf7-form');if(!f)return;
+var val=function(n){var el=f.querySelector('[name='+n+']');return ((el&&el.value)||'').trim();};
 var wanted=new URLSearchParams(location.search).get('model'),modelSel=f.querySelector('select[name=model]');
 if(wanted&&modelSel){for(var i=0;i<modelSel.options.length;i++){if(modelSel.options[i].value===wanted){modelSel.selectedIndex=i;break;}}}
-/* "Situation professionnelle": shown and required only when the purchase method is a credit
-   option (value contains "Crédit"); hidden, emptied and not required otherwise.
-   The purchase method itself is always required. Errors are shown inline under each field. */
+/* ----- Multi-step navigation ----- */
+var steps=[].slice.call(f.querySelectorAll('.tr-step'));
+function curStep(){for(var i=0;i<steps.length;i++){if(!steps[i].hidden)return parseInt(steps[i].getAttribute('data-step'),10);}return 1;}
+function showStep(n){steps.forEach(function(s){s.hidden=(parseInt(s.getAttribute('data-step'),10)!==n);});var cur=f.querySelector('.tr-step[data-step="'+n+'"]');if(cur){try{cur.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}var fst=cur.querySelector('input,select');if(fst&&!fst.value){try{fst.focus({preventScroll:true});}catch(e){}}}}
+function validateStep(n){var step=f.querySelector('.tr-step[data-step="'+n+'"]');if(!step)return true;var reqs=step.querySelectorAll('[required]');for(var i=0;i<reqs.length;i++){var el=reqs[i];if(el.offsetParent===null)continue;if(!el.checkValidity()){el.reportValidity();return false;}}return true;}
+/* ----- Payment / situation (step 2): situation shown & required only for credit ----- */
 var paySel=f.querySelector('select[name=payment]'),sitBox=document.getElementById('trSituation'),sitSel=document.getElementById('trSituationSelect');
 var payErr=document.getElementById('trPaymentError'),sitErr=document.getElementById('trSituationError');
 function showErr(sel,box,on){if(box)box.hidden=!on;if(sel){sel.classList.toggle('tr-invalid',on);sel.setAttribute('aria-invalid',on?'true':'false');}}
 function isCredit(){return !!paySel&&/cr[ée]dit/i.test(paySel.value||'');}
 function syncSituation(){if(!paySel||!sitBox||!sitSel)return;var credit=isCredit();sitBox.hidden=!credit;if(!credit){sitSel.value='';showErr(sitSel,sitErr,false);}}
-/* Returns true when both dropdowns are OK; otherwise shows the errors and focuses the first one. */
 function checkPurchase(){var ok=true,first=null;
 if(paySel&&!paySel.value){showErr(paySel,payErr,true);ok=false;first=paySel;}else showErr(paySel,payErr,false);
 if(isCredit()&&sitSel&&!sitSel.value){showErr(sitSel,sitErr,true);ok=false;first=first||sitSel;}else showErr(sitSel,sitErr,false);
-if(first){first.focus({preventScroll:true});first.scrollIntoView({behavior:'smooth',block:'center'});}
+if(first){try{first.focus({preventScroll:true});first.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}}
 return ok;}
-if(paySel){paySel.addEventListener('change',function(){syncSituation();if(paySel.value)showErr(paySel,payErr,false);});}
-if(sitSel){sitSel.addEventListener('change',function(){if(sitSel.value)showErr(sitSel,sitErr,false);});}
-f.addEventListener('reset',function(){setTimeout(function(){syncSituation();showErr(paySel,payErr,false);},0);});
+if(paySel)paySel.addEventListener('change',function(){syncSituation();if(paySel.value)showErr(paySel,payErr,false);});
+if(sitSel)sitSel.addEventListener('change',function(){if(sitSel.value)showErr(sitSel,sitErr,false);});
 syncSituation();
-/* Put the cursor in the first field to fill so visitors can start typing right away
-   (runs once the page is shown; on iPhone the keyboard still waits for a tap). */
-function focusFirst(){var el=f.querySelector('input[name=name]');if(el&&!el.value&&document.activeElement===document.body){el.focus();}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(focusFirst,0);});else setTimeout(focusFirst,0);
+/* ----- Step 1 saved to CRM once, so a lead is never lost even if they drop off ----- */
+var step1Saved=false;
+function saveStep1(){if(step1Saved)return;var phone=val('telephone');if(!phone)return;step1Saved=true;
+try{if(window.bjSaveLead)bjSaveLead({nom:(val('name')+' '+val('surname')).trim(),telephone:phone,modele:val('model'),note:'Formulaire en cours (étape 1)'});}catch(err){}}
+[].forEach.call(f.querySelectorAll('.tr-next'),function(btn){btn.addEventListener('click',function(){var c=curStep();if(!validateStep(c))return;if(c===2&&!checkPurchase())return;if(c===1)saveStep1();showStep(c+1);});});
+[].forEach.call(f.querySelectorAll('.tr-back'),function(btn){btn.addEventListener('click',function(){var c=curStep();if(c>1)showStep(c-1);});});
+/* ----- Final submit (step 3) ----- */
 f.addEventListener('submit',function(e){e.preventDefault();
-if(!checkPurchase())return;
+if(!validateStep(3))return;
 var out=f.querySelector('.wpcf7-response-output'),btn=f.querySelector('.wpcf7-submit');if(btn)btn.disabled=true;
 emailjs.sendForm("service_8i4jue1","template_rpnvap9",f)
-.then(function(){if(window.fbq)fbq('track','Lead');
-/* Values just entered (read before the form is reset) */
-var val=function(n){var el=f.querySelector('[name='+n+']');return ((el&&el.value)||'').trim();};
-var firstName=val('name'),lastName=val('surname'),phone=val('telephone'),model=val('model'),payment=val('payment'),situation=val('situation_pro');
-/* Save the request in the CRM (never blocks the confirmation screen) */
-try{if(window.bjSaveLead)bjSaveLead({nom:(firstName+' '+lastName).trim(),telephone:phone,modele:model,paiement:payment,situation_pro:situation});}catch(err){}
-/* WhatsApp message built from those values; empty fields are simply left out */
+.then(function(){
+var firstName=val('name'),lastName=val('surname'),phone=val('telephone'),model=val('model'),payment=val('payment'),situation=val('situation_pro'),timeline=val('timeline'),joignable=val('joignable'),intention=val('intention'),ville=val('ville');
+/* Pixel fires ONLY here, at the end of the 3-step form, so Meta counts and optimises
+   toward people who FINISH (serious), not everyone who starts step 1. */
+if(window.fbq)fbq('track','Lead');
+/* Enrich the step-1 CRM row (matched by phone). Délai / souhait / joignable have no
+   dedicated column, so they go in the note field where the team can read them. */
+var note='Délai: '+(timeline||'—')+' · Souhait: '+(intention||'—')+' · Joignable: '+(joignable||'—');
+try{if(window.bjUpdateLead)bjUpdateLead({telephone:phone,modele:model,paiement:payment,situation_pro:situation,ville:ville,contact_pref:joignable,note:note});}catch(err){}
+try{if(!step1Saved&&window.bjSaveLead)bjSaveLead({nom:(firstName+' '+lastName).trim(),telephone:phone,modele:model,paiement:payment,situation_pro:situation,ville:ville});}catch(err){}
 var fullName=(firstName+' '+lastName).trim(),msg='Bonjour'+(fullName?', je suis '+fullName+'.':'.');
-if(model)msg+=" Je suis intéressé(e) par la "+model+" que j'ai choisie sur votre site.";
-if(phone)msg+=' \uD83D\uDCDE Mon numéro : '+phone+'.';
-if(payment)msg+=" Mode d'achat souhaité : "+payment+'.';
+if(model)msg+=" Je suis intéressé(e) par la "+model+".";
+if(ville)msg+=' Ville : '+ville+'.';
+if(phone)msg+=' 📞 Mon numéro : '+phone+'.';
 var waLink=document.getElementById('trConfirmWa');if(waLink){waLink.href='https://wa.me/212632943921?text='+encodeURIComponent(msg);}
-f.reset();
-/* Swap the form fields for the confirmation screen */
+f.reset();showStep(1);syncSituation();
 var fields=f.querySelector('.custom-cf7-form'),done=document.getElementById('trConfirm');
 if(out){out.setAttribute('aria-hidden','true');out.style.cssText='';out.textContent='';}
-if(fields&&done){fields.hidden=true;done.hidden=false;var t=done.querySelector('.tr-confirm-title');if(t){
-t.focus({preventScroll:true});}done.scrollIntoView({behavior:'smooth',block:'center'});}})
-.catch(function(){if(out){out.setAttribute('aria-hidden','false');out.style.cssText='display:block;color:#c00;margin-top:12px;';out.textContent="Une erreur s'est produite. R\u00e9essayez ou contactez-nous sur WhatsApp.";}})
+if(fields&&done){fields.hidden=true;done.hidden=false;var t=done.querySelector('.tr-confirm-title');if(t){t.focus({preventScroll:true});}done.scrollIntoView({behavior:'smooth',block:'center'});}})
+.catch(function(){if(out){out.setAttribute('aria-hidden','false');out.style.cssText='display:block;color:#c00;margin-top:12px;';out.textContent="Une erreur s'est produite. Réessayez ou contactez-nous sur WhatsApp.";}})
 .finally(function(){if(btn)btn.disabled=false;});});
 var wa=document.getElementById('trConfirmWa');
 if(wa){wa.addEventListener('click',function(){if(window.fbq)fbq('track','Contact');});}
