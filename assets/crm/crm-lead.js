@@ -61,6 +61,8 @@
         modele: lead.modele || null,
         paiement: lead.paiement || null,
         situation_pro: lead.situation_pro || null,
+        ville: lead.ville || null,
+        note: lead.note || null,
         source: 'landing',
         fb_fbc: ids.fb_fbc,
         fb_fbp: ids.fb_fbp,
@@ -86,8 +88,10 @@
         if (r.ok) return;
         return r.text().then(function (t) {
           // Database without one of the newer columns yet: save the lead anyway, without them.
-          if (/situation_pro|fb_fb|utm_/.test(t)) {
+          if (/situation_pro|fb_fb|utm_|ville|note/.test(t)) {
             if (/situation_pro/.test(t)) delete row.situation_pro;
+            if (/ville/.test(t)) delete row.ville;
+            if (/note/.test(t)) delete row.note;
             if (/fb_fb/.test(t)) { delete row.fb_fbc; delete row.fb_fbp; delete row.fb_fbclid; }
             if (/utm_/.test(t)) { delete row.utm_source; delete row.utm_campaign; delete row.utm_content; delete row.utm_term; }
             return send(row).then(function (r2) { if (!r2.ok) r2.text().then(function (t2) { console.warn('CRM', r2.status, t2); }); });
