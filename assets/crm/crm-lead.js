@@ -56,11 +56,14 @@
       var utm = { utm_source: '', utm_campaign: '', utm_content: '', utm_term: '' };
       try { utm = utmParams(); } catch (e) { /* keep empty strings */ }
       var row = {
+        id: lead.id || undefined,
         nom: lead.nom,
         telephone: lead.telephone,
         modele: lead.modele || null,
         paiement: lead.paiement || null,
         situation_pro: lead.situation_pro || null,
+        ville: lead.ville || null,
+        notes: lead.notes || null,
         source: 'landing',
         fb_fbc: ids.fb_fbc,
         fb_fbp: ids.fb_fbp,
@@ -86,8 +89,10 @@
         if (r.ok) return;
         return r.text().then(function (t) {
           // Database without one of the newer columns yet: save the lead anyway, without them.
-          if (/situation_pro|fb_fb|utm_/.test(t)) {
+          if (/situation_pro|fb_fb|utm_|ville|notes/.test(t)) {
             if (/situation_pro/.test(t)) delete row.situation_pro;
+            if (/ville/.test(t)) delete row.ville;
+            if (/notes/.test(t)) delete row.notes;
             if (/fb_fb/.test(t)) { delete row.fb_fbc; delete row.fb_fbp; delete row.fb_fbclid; }
             if (/utm_/.test(t)) { delete row.utm_source; delete row.utm_campaign; delete row.utm_content; delete row.utm_term; }
             return send(row).then(function (r2) { if (!r2.ok) r2.text().then(function (t2) { console.warn('CRM', r2.status, t2); }); });
@@ -98,41 +103,33 @@
     } catch (err) { console.warn('CRM', err); }
   };
 
-  // Enrich an existing lead (saved at step 1) with the qualification answers
-  // collected in the later steps. Matches the row by telephone, so no duplicate
-  // row is created. Fire-and-forget; missing columns are dropped and retried.
-  window.bjUpdateLead = function (lead) {
+  // Save the in-progress answers onto the lead created at step 1, matched by its
+  // id. The public site cannot UPDATE leads directly (insert-only), so this calls
+  // a SECURITY DEFINER function (set_form_answers) that writes the note + the
+  // qualification columns while the form is still unfinished. Fire-and-forget.
+  window.bjFormProgress = function (lead) {
     try {
       if (SUPABASE_URL.indexOf('PASTE_') === 0 || !window.fetch) return;
-      var phone = ((lead && lead.telephone) || '').trim();
-      if (!phone) return;
-      var row = {};
-      ['modele', 'paiement', 'situation_pro', 'ville', 'contact_pref', 'note'].forEach(function (k) {
-        if (lead[k] != null && lead[k] !== '') row[k] = lead[k];
-      });
-      if (!Object.keys(row).length) return;
-      var url = SUPABASE_URL + '/rest/v1/leads?telephone=eq.' + encodeURIComponent(phone);
-      var send = function (body) {
-        return fetch(url, {
-          method: 'PATCH',
-          keepalive: true,
-          headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-          body: JSON.stringify(body)
-        });
+      var id = ((lead && lead.id) || '').trim();
+      if (!id) return;
+      var body = {
+        p_id: id,
+        p_notes: (lead.notes != null ? String(lead.notes) : ''),
+        p_ville: (lead.ville || null),
+        p_paiement: (lead.paiement || null),
+        p_situation: (lead.situation_pro || null)
       };
-      send(row).then(function (r) {
-        if (r.ok) return;
-        return r.text().then(function (t) {
-          var changed = false;
-          ['situation_pro', 'ville', 'contact_pref', 'note', 'modele', 'paiement'].forEach(function (k) {
-            if (row[k] !== undefined && new RegExp(k).test(t)) { delete row[k]; changed = true; }
-          });
-          if (changed && Object.keys(row).length) {
-            return send(row).then(function (r2) { if (!r2.ok) r2.text().then(function (t2) { console.warn('CRM upd', r2.status, t2); }); });
-          }
-          console.warn('CRM upd', r.status, t);
-        });
-      }).catch(function (err) { console.warn('CRM upd', err); });
-    } catch (err) { console.warn('CRM upd', err); }
+      fetch(SUPABASE_URL + '/rest/v1/rpc/set_form_answers', {
+        method: 'POST',
+        keepalive: true,
+        headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      }).then(function (r) {
+        if (!r.ok) r.text().then(function (t) { console.warn('CRM progress', r.status, t); });
+      }).catch(function (err) { console.warn('CRM progress', err); });
+    } catch (err) { console.warn('CRM progress', err); }
   };
+
+  // Back-compat alias: older inline code may still call bjUpdateLead.
+  window.bjUpdateLead = window.bjFormProgress;
 })();
