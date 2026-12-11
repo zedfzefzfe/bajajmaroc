@@ -753,63 +753,89 @@ src="https://www.facebook.com/tr?id=1438254284514631&ev=PageView&noscript=1"/></
 <div class="wpcf7 no-js" id="wpcf7-f12-p10-o1" lang="" dir="ltr" data-wpcf7-id="12">
 <div class="screen-reader-response"><p role="status" aria-live="polite" aria-atomic="true"></p> <ul></ul></div>
 <form action="#" method="post" novalidate class="wpcf7-form init" aria-label="Contact form" data-status="init">
-		<div class="custom-cf7-form">
+		<style id="tr-steps-css">
+.custom-cf7-form .f-prog{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:13px;color:#667;font-weight:600}
+.custom-cf7-form .f-track{flex:1;height:6px;border-radius:999px;background:#e7e9ee;overflow:hidden}
+.custom-cf7-form .f-track>i{display:block;height:100%;width:20%;background:#1e73be;border-radius:999px;transition:width .35s ease}
+.custom-cf7-form .fstep{animation:trIn .3s ease}
+@keyframes trIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.custom-cf7-form .fstep{animation:none}.custom-cf7-form .f-track>i{transition:none}}
+.custom-cf7-form .q-l{display:block;font-weight:700;margin:2px 0 14px;font-size:17px;color:#161616;line-height:1.35}
+.custom-cf7-form .opts{display:flex;flex-direction:column;gap:10px}
+.custom-cf7-form .opt{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1.5px solid #dfe3ea;border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s;font-size:15px}
+.custom-cf7-form .opt:hover{border-color:#1e73be}
+.custom-cf7-form .opt input{accent-color:#1e73be;width:18px;height:18px;flex:0 0 auto;margin:0}
+.custom-cf7-form .opt:has(input:checked){border-color:#1e73be;background:#eef5fc}
+.custom-cf7-form .tr-nav{display:flex;align-items:center;gap:12px;margin-top:18px}
+.custom-cf7-form .f-back{background:transparent;border:none;color:#1e73be;font:inherit;font-weight:600;cursor:pointer;padding:10px 2px}
+.custom-cf7-form .f-edit{background:transparent;border:none;color:#1e73be;font:inherit;font-weight:600;cursor:pointer;padding:6px 0;text-decoration:underline;display:inline-block;margin-top:12px}
+.custom-cf7-form .btn-submit.tr-grow{flex:1}
+.custom-cf7-form .q-phone{font-weight:700;color:#161616;white-space:nowrap}
+.custom-cf7-form .tr-field-error{color:#c00;font-size:13px;margin:10px 0 0}
+.custom-cf7-form textarea.form-control{width:100%;min-height:88px;resize:vertical}
+</style>
+<div class="custom-cf7-form">
 	<p class="form-title">Réservez votre essai</p>
+	<div class="f-prog" aria-hidden="true"><span>Étape <b id="stepN">1</b> / 5</span><i class="f-track"><i id="stepFill"></i></i></div>
 
-	<!-- Étape 1 — Contact (enregistré dans le CRM dès la fin de cette étape) -->
-	<div class="tr-step" data-step="1">
-		<div class="form-group">
-			<p><span class="wpcf7-form-control-wrap" data-name="model"><select class="wpcf7-form-control wpcf7-select form-control" required aria-required="true" name="model"><option value="">Choisissez votre modèle</option><option value="Pulsar N125">Pulsar N125</option><option value="Pulsar N250">Pulsar N250</option><option value="Pulsar NS 400Z">Pulsar NS 400Z</option></select></span></p>
-		</div>
-		<div class="form-group">
-			<p><span class="wpcf7-form-control-wrap" data-name="name"><input class="wpcf7-form-control wpcf7-text form-control" required aria-required="true" placeholder="Prénom" value="" type="text" name="name" maxlength="400" /></span></p>
-		</div>
-		<div class="form-group">
-			<p><span class="wpcf7-form-control-wrap" data-name="surname"><input class="wpcf7-form-control wpcf7-text form-control" required aria-required="true" placeholder="Nom" value="" type="text" name="surname" maxlength="400" /></span></p>
-		</div>
-		<div class="form-group">
-			<p><span class="wpcf7-form-control-wrap" data-name="telephone"><input class="wpcf7-form-control wpcf7-tel form-control" required aria-required="true" placeholder="Téléphone" value="" type="tel" name="telephone" maxlength="400" /></span></p>
-		</div>
-		<div class="form-group">
-			<p><button type="button" class="wpcf7-form-control btn-submit tr-next">Continuer &rarr;</button></p>
-		</div>
+	<!-- Étape 1 — Contact (enregistré au CRM dès la fin de cette étape) -->
+	<div class="fstep" data-step="1">
+		<div class="form-group"><p><span class="wpcf7-form-control-wrap" data-name="model"><select class="wpcf7-form-control wpcf7-select form-control" name="model"><option value="">Choisissez votre modèle</option><option value="Pulsar N125">Pulsar N125</option><option value="Pulsar N250">Pulsar N250</option><option value="Pulsar NS 400Z">Pulsar NS 400Z</option></select></span></p></div>
+		<div class="form-group"><p><input class="wpcf7-form-control wpcf7-text form-control" placeholder="Prénom" value="" type="text" name="name" maxlength="400" autocomplete="off" /></p></div>
+		<div class="form-group"><p><input class="wpcf7-form-control wpcf7-text form-control" placeholder="Nom" value="" type="text" name="surname" maxlength="400" autocomplete="off" /></p></div>
+		<div class="form-group"><p><input class="wpcf7-form-control wpcf7-tel form-control" placeholder="Téléphone / WhatsApp" value="" type="tel" inputmode="tel" name="telephone" maxlength="400" autocomplete="off" /></p></div>
+		<div class="form-group"><p><input class="wpcf7-form-control wpcf7-text form-control" placeholder="Ville" value="" type="text" name="ville" maxlength="120" autocomplete="off" /></p></div>
+		<p class="tr-field-error" id="trErr1" role="alert" hidden></p>
+		<div class="tr-nav"><button type="button" class="wpcf7-form-control btn-submit tr-grow" id="trNext1">Continuer &rarr;</button></div>
 	</div>
 
-	<!-- Étape 2 — Qualification -->
-	<div class="tr-step" data-step="2" hidden>
-		<div class="form-group">
-			<p><span class="wpcf7-form-control-wrap" data-name="joignable"><select class="wpcf7-form-control wpcf7-select form-control" required aria-required="true" name="joignable"><option value="">Êtes-vous joignable sur ce numéro ?</option><option value="Oui, par appel">Oui, par appel</option><option value="Oui, sur WhatsApp">Oui, sur WhatsApp</option><option value="Appel et WhatsApp">Appel et WhatsApp</option></select></span></p>
+	<!-- Étape 2 — Délai -->
+	<div class="fstep" data-step="2" hidden>
+		<span class="q-l">Dans combien de temps voulez-vous rouler avec votre moto ?</span>
+		<div class="opts">
+			<label class="opt"><input type="radio" name="timeline" value="Cette semaine"><span>Cette semaine</span></label>
+			<label class="opt"><input type="radio" name="timeline" value="Ce mois-ci"><span>Ce mois-ci</span></label>
+			<label class="opt"><input type="radio" name="timeline" value="Dans 1 à 3 mois"><span>Dans 1 à 3 mois</span></label>
+			<label class="opt"><input type="radio" name="timeline" value="Je me renseigne"><span>Je me renseigne</span></label>
 		</div>
-		<div class="form-group">
-			<p><span class="wpcf7-form-control-wrap" data-name="timeline"><select class="wpcf7-form-control wpcf7-select form-control" required aria-required="true" name="timeline"><option value="">Quand comptez-vous acheter ?</option><option value="Cette semaine">Cette semaine</option><option value="Ce mois-ci">Ce mois-ci</option><option value="Dans 1 à 3 mois">Dans 1 à 3 mois</option><option value="Je me renseigne">Je me renseigne</option></select></span></p>
+		<p class="tr-field-error" id="trErr2" role="alert" hidden>Veuillez choisir une réponse.</p>
+		<div class="tr-nav"><button type="button" class="f-back">&larr; Retour</button></div>
+	</div>
+
+	<!-- Étape 3 — Joignable -->
+	<div class="fstep" data-step="3" hidden>
+		<span class="q-l">Êtes-vous joignable sur ce numéro ? <bdi class="q-phone" id="qPhone"></bdi></span>
+		<div class="opts">
+			<label class="opt"><input type="radio" name="joignable" value="Appel"><span>Oui, par appel</span></label>
+			<label class="opt"><input type="radio" name="joignable" value="WhatsApp"><span>Oui, sur WhatsApp</span></label>
+			<label class="opt"><input type="radio" name="joignable" value="Appel + WhatsApp"><span>Les deux</span></label>
 		</div>
-		<div class="form-group">
-			<p><span class="wpcf7-form-control-wrap" data-name="intention"><select class="wpcf7-form-control wpcf7-select form-control" required aria-required="true" name="intention"><option value="">Que souhaitez-vous ?</option><option value="Une proposition de prix">Une proposition de prix</option><option value="Un essai (test ride)">Un essai (test ride)</option><option value="Plus d'informations">Plus d'informations</option></select></span></p>
+		<p class="tr-field-error" id="trErr3" role="alert" hidden>Veuillez choisir une réponse.</p>
+		<button type="button" class="f-edit" id="trEditPhone">Modifier le numéro</button>
+		<div class="tr-nav"><button type="button" class="f-back">&larr; Retour</button></div>
+	</div>
+
+	<!-- Étape 4 — Paiement -->
+	<div class="fstep" data-step="4" hidden>
+		<span class="q-l">Au comptant ou à crédit ?</span>
+		<div class="opts">
+			<label class="opt"><input type="radio" name="payment" value="Au comptant"><span>Au comptant</span></label>
+			<label class="opt"><input type="radio" name="payment" value="Crédit à 0 %"><span>À crédit (0 %)</span></label>
 		</div>
-		<div class="form-group">
-			<p><span class="wpcf7-form-control-wrap" data-name="payment"><select class="wpcf7-form-control wpcf7-select form-control" aria-label="Mode de paiement" name="payment"><option value="">Au comptant ou à crédit ?</option><option value="Au comptant">Au comptant</option><option value="Crédit à 0 %">Crédit à 0 %</option></select></span></p>
-			<p class="tr-field-error" id="trPaymentError" role="alert" hidden>Veuillez choisir comment vous souhaitez l’acheter.</p>
-		</div>
-		<div class="form-group tr-situation" id="trSituation" hidden>
-			<label class="tr-optional-label" for="trSituationSelect">Votre situation professionnelle</label>
+		<div id="trSituation" hidden style="margin-top:16px">
+			<span class="q-l" style="font-size:15px">Votre situation professionnelle</span>
 			<p><span class="wpcf7-form-control-wrap" data-name="situation_pro"><select class="wpcf7-form-control wpcf7-select form-control" id="trSituationSelect" name="situation_pro"><option value="">— Sélectionnez —</option><option value="Salarié CDI (plus d’1 an)">Salarié CDI (plus d’1 an)</option><option value="Salarié CDD">Salarié CDD</option><option value="Auto-entrepreneur">Auto-entrepreneur</option><option value="Chef d’entreprise / Société">Chef d’entreprise / Société</option><option value="Retraité">Retraité</option><option value="Militaire / Forces auxiliaires">Militaire / Forces auxiliaires</option><option value="Secteur informel">Secteur informel</option><option value="Autre">Autre</option></select></span></p>
-			<p class="tr-field-error" id="trSituationError" role="alert" hidden>Veuillez indiquer votre situation professionnelle.</p>
 		</div>
-		<div class="form-group" style="display:flex;gap:12px;align-items:center;">
-			<button type="button" class="tr-back" style="background:transparent;border:none;color:#1e73be;font:inherit;cursor:pointer;padding:10px 0;">&larr; Retour</button>
-			<button type="button" class="wpcf7-form-control btn-submit tr-next" style="flex:1;">Continuer &rarr;</button>
-		</div>
+		<p class="tr-field-error" id="trErr4" role="alert" hidden>Veuillez répondre.</p>
+		<div class="tr-nav"><button type="button" class="f-back">&larr; Retour</button></div>
 	</div>
 
-	<!-- Étape 3 — Finale (fin = déclenche le pixel) -->
-	<div class="tr-step" data-step="3" hidden>
-		<div class="form-group">
-			<p><span class="wpcf7-form-control-wrap" data-name="ville"><input class="wpcf7-form-control wpcf7-text form-control" required aria-required="true" placeholder="Dans quelle ville êtes-vous ?" value="" type="text" name="ville" maxlength="120" /></span></p>
-		</div>
-		<div class="form-group" style="display:flex;gap:12px;align-items:center;">
-			<button type="button" class="tr-back" style="background:transparent;border:none;color:#1e73be;font:inherit;cursor:pointer;padding:10px 0;">&larr; Retour</button>
-			<input class="wpcf7-form-control wpcf7-submit has-spinner btn-submit" style="flex:1;" type="submit" value="Réserver mon essai &rarr;" />
-		</div>
+	<!-- Étape 5 — Finale (fin = déclenche le pixel) -->
+	<div class="fstep" data-step="5" hidden>
+		<label class="q-l" for="trExp">Avez-vous déjà conduit une moto ? Dites-nous ce que vous recherchez.</label>
+		<p><textarea class="wpcf7-form-control form-control" id="trExp" name="exp" rows="3" placeholder="Ex. : jamais conduit, je cherche une moto fiable pour le travail…"></textarea></p>
+		<p class="tr-field-error" id="trErr5" role="alert" hidden>Dites-nous un mot, ça nous aide à mieux vous accompagner.</p>
+		<div class="tr-nav"><button type="button" class="f-back">&larr; Retour</button><input class="wpcf7-form-control wpcf7-submit has-spinner btn-submit tr-grow" type="submit" value="Réserver mon essai &rarr;" /></div>
 	</div>
 </div><div class="wpcf7-response-output" aria-hidden="true"></div>
 <div class="tr-confirm" id="trConfirm" hidden>
@@ -822,59 +848,77 @@ src="https://www.facebook.com/tr?id=1438254284514631&ev=PageView&noscript=1"/></
 <script>
 (function(){var f=document.querySelector('form.wpcf7-form');if(!f)return;
 var val=function(n){var el=f.querySelector('[name='+n+']');return ((el&&el.value)||'').trim();};
-var wanted=new URLSearchParams(location.search).get('model'),modelSel=f.querySelector('select[name=model]');
+var rad=function(n){var el=f.querySelector('input[name='+n+']:checked');return el?el.value:'';};
+var LAST=5,step=1,step1Saved=false,savedPhone='';
+var stepN=document.getElementById('stepN'),stepFill=document.getElementById('stepFill');
+var sitBox=document.getElementById('trSituation'),sitSel=document.getElementById('trSituationSelect');
+var modelSel=f.querySelector('select[name=model]'),wanted=new URLSearchParams(location.search).get('model');
 if(wanted&&modelSel){for(var i=0;i<modelSel.options.length;i++){if(modelSel.options[i].value===wanted){modelSel.selectedIndex=i;break;}}}
-/* ----- Multi-step navigation ----- */
-var steps=[].slice.call(f.querySelectorAll('.tr-step'));
-function curStep(){for(var i=0;i<steps.length;i++){if(!steps[i].hidden)return parseInt(steps[i].getAttribute('data-step'),10);}return 1;}
-function showStep(n){steps.forEach(function(s){s.hidden=(parseInt(s.getAttribute('data-step'),10)!==n);});var cur=f.querySelector('.tr-step[data-step="'+n+'"]');if(cur){try{cur.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}var fst=cur.querySelector('input,select');if(fst&&!fst.value){try{fst.focus({preventScroll:true});}catch(e){}}}}
-function validateStep(n){var step=f.querySelector('.tr-step[data-step="'+n+'"]');if(!step)return true;var reqs=step.querySelectorAll('[required]');for(var i=0;i<reqs.length;i++){var el=reqs[i];if(el.offsetParent===null)continue;if(!el.checkValidity()){el.reportValidity();return false;}}return true;}
-/* ----- Payment / situation (step 2): situation shown & required only for credit ----- */
-var paySel=f.querySelector('select[name=payment]'),sitBox=document.getElementById('trSituation'),sitSel=document.getElementById('trSituationSelect');
-var payErr=document.getElementById('trPaymentError'),sitErr=document.getElementById('trSituationError');
-function showErr(sel,box,on){if(box)box.hidden=!on;if(sel){sel.classList.toggle('tr-invalid',on);sel.setAttribute('aria-invalid',on?'true':'false');}}
-function isCredit(){return !!paySel&&/cr[ée]dit/i.test(paySel.value||'');}
-function syncSituation(){if(!paySel||!sitBox||!sitSel)return;var credit=isCredit();sitBox.hidden=!credit;if(!credit){sitSel.value='';showErr(sitSel,sitErr,false);}}
-function checkPurchase(){var ok=true,first=null;
-if(paySel&&!paySel.value){showErr(paySel,payErr,true);ok=false;first=paySel;}else showErr(paySel,payErr,false);
-if(isCredit()&&sitSel&&!sitSel.value){showErr(sitSel,sitErr,true);ok=false;first=first||sitSel;}else showErr(sitSel,sitErr,false);
-if(first){try{first.focus({preventScroll:true});first.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}}
-return ok;}
-if(paySel)paySel.addEventListener('change',function(){syncSituation();if(paySel.value)showErr(paySel,payErr,false);});
-if(sitSel)sitSel.addEventListener('change',function(){if(sitSel.value)showErr(sitSel,sitErr,false);});
-syncSituation();
-/* ----- Step 1 saved to CRM once, so a lead is never lost even if they drop off ----- */
-var step1Saved=false;
-function saveStep1(){if(step1Saved)return;var phone=val('telephone');if(!phone)return;step1Saved=true;
-try{if(window.bjSaveLead)bjSaveLead({nom:(val('name')+' '+val('surname')).trim(),telephone:phone,modele:val('model'),note:'Formulaire en cours (étape 1)'});}catch(err){}}
-[].forEach.call(f.querySelectorAll('.tr-next'),function(btn){btn.addEventListener('click',function(){var c=curStep();if(!validateStep(c))return;if(c===2&&!checkPurchase())return;if(c===1)saveStep1();showStep(c+1);});});
-[].forEach.call(f.querySelectorAll('.tr-back'),function(btn){btn.addEventListener('click',function(){var c=curStep();if(c>1)showStep(c-1);});});
-/* ----- Final submit (step 3) ----- */
+function err(id,msg){var el=document.getElementById(id);if(el){el.hidden=!msg;if(msg)el.textContent=msg;}}
+function isCredit(){return /cr[ée]dit/i.test(rad('payment')||'');}
+function showStep(n){step=n;
+[].forEach.call(f.querySelectorAll('.fstep'),function(el){el.hidden=(parseInt(el.getAttribute('data-step'),10)!==n);});
+if(stepN)stepN.textContent=n;if(stepFill)stepFill.style.width=(n*100/LAST)+'%';
+if(n===3){var q=document.getElementById('qPhone');if(q)q.textContent=val('telephone');}
+try{f.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}}
+/* CRM note for the team (French). 🔥 = urgent (cette semaine). */
+function note(done){var tl=rad('timeline'),pay=rad('payment'),sit=val('situation_pro'),exp=val('exp'),parts=[];
+if(tl)parts.push('📅 Délai: '+tl);
+if(pay)parts.push('💳 '+pay+(sit?(' ('+sit+')'):''));
+var fix=(savedPhone&&val('telephone').replace(/\D/g,'')!==savedPhone.replace(/\D/g,''))?('\n📱 Numéro corrigé: '+val('telephone')):'';
+if(!done)return '⏸ Formulaire incomplet (étape '+step+'/'+LAST+')'+(parts.length?' · '+parts.join(' · '):'')+fix;
+return (tl==='Cette semaine'?'🔥 ':'')+parts.join(' · ')+fix+(exp?('\n✍️ '+exp):'');}
+function saveStep1(){if(step1Saved)return;var phone=val('telephone');if(!phone)return;step1Saved=true;savedPhone=phone;
+try{if(window.bjSaveLead)bjSaveLead({nom:(val('name')+' '+val('surname')).trim(),telephone:phone,modele:val('model'),ville:val('ville'),note:note(false)});}catch(e){}}
+function enrich(extra){try{if(window.bjUpdateLead){var o={telephone:val('telephone'),note:note(false)};if(extra)for(var k in extra)o[k]=extra[k];bjUpdateLead(o);}}catch(e){}}
+function next1(){
+if(val('name').length<2||val('surname').length<1){err('trErr1','Entrez votre prénom et votre nom.');return;}
+if(val('telephone').replace(/\D/g,'').length<9){err('trErr1','Entrez un numéro de téléphone valide.');return;}
+if(val('ville').length<2){err('trErr1','Entrez votre ville.');return;}
+if(!val('model')){err('trErr1','Choisissez votre modèle.');return;}
+err('trErr1','');
+if(!step1Saved)saveStep1();else if(val('telephone')!==savedPhone)enrich();
+showStep(2);}
+var b1=document.getElementById('trNext1');if(b1)b1.addEventListener('click',next1);
+var ep=document.getElementById('trEditPhone');if(ep)ep.addEventListener('click',function(){showStep(1);var t=f.querySelector('[name=telephone]');if(t){try{t.focus();t.select();}catch(e){}}});
+[].forEach.call(f.querySelectorAll('.f-back'),function(b){b.addEventListener('click',function(){showStep(Math.max(1,step-1));});});
+/* One tap on a radio moves to the next step (credit waits for the situation select). */
+var NEXT={timeline:3,joignable:4,payment:5};
+f.addEventListener('click',function(e){
+if(!e.target.matches||!e.target.matches('input[type=radio]'))return;
+var name=e.target.name;if(!NEXT[name])return;err('trErr'+step,'');
+if(name==='joignable')enrich({contact_pref:e.target.value});else enrich();
+if(name==='payment'){if(isCredit()){if(sitBox)sitBox.hidden=false;return;}else{if(sitBox)sitBox.hidden=true;if(sitSel)sitSel.value='';}}
+var nx=NEXT[name];setTimeout(function(){if(step===nx-1)showStep(nx);},260);});
+if(sitSel)sitSel.addEventListener('change',function(){if(sitSel.value){enrich({situation_pro:sitSel.value});setTimeout(function(){if(step===4)showStep(5);},220);}});
+/* Final submit */
 f.addEventListener('submit',function(e){e.preventDefault();
-if(!validateStep(3))return;
+if(step===1)return next1();
+if(step!==LAST)return;
+if(!rad('timeline')){showStep(2);return err('trErr2','Veuillez choisir une réponse.');}
+if(!rad('joignable')){showStep(3);return err('trErr3','Veuillez choisir une réponse.');}
+if(!rad('payment')){showStep(4);return err('trErr4','Veuillez choisir une réponse.');}
+if(isCredit()&&!val('situation_pro')){showStep(4);return err('trErr4','Indiquez votre situation professionnelle.');}
+if(!val('exp')){return err('trErr5','Dites-nous un mot, ça nous aide à mieux vous accompagner.');}
+err('trErr5','');
 var out=f.querySelector('.wpcf7-response-output'),btn=f.querySelector('.wpcf7-submit');if(btn)btn.disabled=true;
 emailjs.sendForm("service_8i4jue1","template_rpnvap9",f)
 .then(function(){
-var firstName=val('name'),lastName=val('surname'),phone=val('telephone'),model=val('model'),payment=val('payment'),situation=val('situation_pro'),timeline=val('timeline'),joignable=val('joignable'),intention=val('intention'),ville=val('ville');
-/* Pixel fires ONLY here, at the end of the 3-step form, so Meta counts and optimises
-   toward people who FINISH (serious), not everyone who starts step 1. */
+var phone=val('telephone'),model=val('model'),ville=val('ville'),pay=rad('payment'),sit=val('situation_pro'),jo=rad('joignable');
+/* Pixel fires ONLY here, at the end of the 5-step form: Meta counts & optimises toward finishers. */
 if(window.fbq)fbq('track','Lead');
-/* Enrich the step-1 CRM row (matched by phone). Délai / souhait / joignable have no
-   dedicated column, so they go in the note field where the team can read them. */
-var note='Délai: '+(timeline||'—')+' · Souhait: '+(intention||'—')+' · Joignable: '+(joignable||'—');
-try{if(window.bjUpdateLead)bjUpdateLead({telephone:phone,modele:model,paiement:payment,situation_pro:situation,ville:ville,contact_pref:joignable,note:note});}catch(err){}
-try{if(!step1Saved&&window.bjSaveLead)bjSaveLead({nom:(firstName+' '+lastName).trim(),telephone:phone,modele:model,paiement:payment,situation_pro:situation,ville:ville});}catch(err){}
-var fullName=(firstName+' '+lastName).trim(),msg='Bonjour'+(fullName?', je suis '+fullName+'.':'.');
-if(model)msg+=" Je suis intéressé(e) par la "+model+".";
-if(ville)msg+=' Ville : '+ville+'.';
-if(phone)msg+=' 📞 Mon numéro : '+phone+'.';
-var waLink=document.getElementById('trConfirmWa');if(waLink){waLink.href='https://wa.me/212632943921?text='+encodeURIComponent(msg);}
-f.reset();showStep(1);syncSituation();
+try{if(window.bjUpdateLead)bjUpdateLead({telephone:phone,modele:model,ville:ville,paiement:pay,situation_pro:sit,contact_pref:jo,note:note(true)});}catch(e){}
+try{if(!step1Saved&&window.bjSaveLead)bjSaveLead({nom:(val('name')+' '+val('surname')).trim(),telephone:phone,modele:model,ville:ville,paiement:pay,situation_pro:sit,note:note(true)});}catch(e){}
+var nm=(val('name')+' '+val('surname')).trim(),m='Bonjour'+(nm?', je suis '+nm+'.':'.');
+if(model)m+=" Je suis intéressé(e) par la "+model+".";if(ville)m+=' Ville : '+ville+'.';if(phone)m+=' 📞 '+phone+'.';
+var wl=document.getElementById('trConfirmWa');if(wl)wl.href='https://wa.me/212632943921?text='+encodeURIComponent(m);
+f.reset();step1Saved=false;savedPhone='';if(sitBox)sitBox.hidden=true;showStep(1);
 var fields=f.querySelector('.custom-cf7-form'),done=document.getElementById('trConfirm');
 if(out){out.setAttribute('aria-hidden','true');out.style.cssText='';out.textContent='';}
-if(fields&&done){fields.hidden=true;done.hidden=false;var t=done.querySelector('.tr-confirm-title');if(t){t.focus({preventScroll:true});}done.scrollIntoView({behavior:'smooth',block:'center'});}})
+if(fields&&done){fields.hidden=true;done.hidden=false;var t=done.querySelector('.tr-confirm-title');if(t){try{t.focus({preventScroll:true});}catch(e){}}done.scrollIntoView({behavior:'smooth',block:'center'});}})
 .catch(function(){if(out){out.setAttribute('aria-hidden','false');out.style.cssText='display:block;color:#c00;margin-top:12px;';out.textContent="Une erreur s'est produite. Réessayez ou contactez-nous sur WhatsApp.";}})
 .finally(function(){if(btn)btn.disabled=false;});});
+showStep(1);
 var wa=document.getElementById('trConfirmWa');
 if(wa){wa.addEventListener('click',function(){if(window.fbq)fbq('track','Contact');});}
 /* "Enregistrer le contact": download the Bajaj Maroc vCard built as a Blob, so on mobile
