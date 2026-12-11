@@ -792,10 +792,10 @@ src="https://www.facebook.com/tr?id=1438254284514631&ev=PageView&noscript=1"/></
 <div class="custom-cf7-form">
 	<p class="form-title">Réservez votre essai</p>
 	<div class="f-prog" aria-hidden="true"><span>Étape <b id="stepN">1</b> / 5</span><i class="f-track"><i id="stepFill"></i></i></div>
-	<input type="hidden" name="model" value="" />
 
 	<!-- 1 — Contact -->
 	<div class="fstep" data-step="1">
+		<div class="form-group"><p><span class="wpcf7-form-control-wrap" data-name="model"><select class="wpcf7-form-control wpcf7-select form-control" name="model"><option value="">Choisissez votre modèle</option><option value="Pulsar N125">Pulsar N125</option><option value="Pulsar N250">Pulsar N250</option><option value="Pulsar NS 400Z">Pulsar NS 400Z</option></select></span></p></div>
 		<div class="form-group"><p><input class="wpcf7-form-control wpcf7-text form-control" placeholder="Nom complet" value="" type="text" name="name" maxlength="400" autocomplete="off" /></p></div>
 		<div class="form-group"><p><input class="wpcf7-form-control wpcf7-tel form-control" placeholder="Téléphone / WhatsApp" value="" type="tel" inputmode="tel" name="telephone" maxlength="400" autocomplete="off" /></p></div>
 		<p class="tr-field-error" id="trErr1" role="alert" hidden></p>
@@ -861,7 +861,7 @@ var rad=function(n){var el=f.querySelector('input[name='+n+']:checked');return e
 var LAST=5,step=1,step1Saved=false,savedPhone='';
 var stepN=document.getElementById('stepN'),stepFill=document.getElementById('stepFill');
 var sitBox=document.getElementById('trSituation'),sitSel=document.getElementById('trSituationSelect');
-var mh=f.querySelector('input[name=model]'),wm=new URLSearchParams(location.search).get('model');
+var mh=f.querySelector('[name=model]'),wm=new URLSearchParams(location.search).get('model');
 if(mh&&wm)mh.value=wm;
 function err(id,msg){var el=document.getElementById(id);if(el){el.hidden=!msg;if(msg)el.textContent=msg;}}
 function isCredit(){return /cr[ée]dit/i.test(rad('payment')||'');}
@@ -880,6 +880,7 @@ function saveStep1(){if(step1Saved)return;var phone=val('telephone');if(!phone)r
 try{if(window.bjSaveLead)bjSaveLead({nom:val('name'),telephone:phone,modele:val('model'),note:note(false)});}catch(e){}}
 function enrich(extra){try{if(window.bjUpdateLead){var o={telephone:val('telephone'),note:note(false)};if(extra)for(var k in extra)o[k]=extra[k];bjUpdateLead(o);}}catch(e){}}
 function next1(){
+if(!val('model')){err('trErr1','Choisissez votre mod\u00e8le.');return;}
 if(val('name').length<2){err('trErr1','Entrez votre nom complet.');return;}
 if(val('telephone').replace(/\D/g,'').length<9){err('trErr1','Entrez un numéro de téléphone valide.');return;}
 err('trErr1','');
