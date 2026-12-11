@@ -792,45 +792,39 @@ src="https://www.facebook.com/tr?id=1438254284514631&ev=PageView&noscript=1"/></
 <div class="custom-cf7-form">
 	<p class="form-title">Réservez votre essai</p>
 	<div class="f-prog" aria-hidden="true"><span>Étape <b id="stepN">1</b> / 5</span><i class="f-track"><i id="stepFill"></i></i></div>
+	<input type="hidden" name="model" value="" />
 
-	<!-- Étape 1 — Contact (enregistré au CRM dès la fin de cette étape) -->
+	<!-- 1 — Contact -->
 	<div class="fstep" data-step="1">
-		<div class="form-group"><p><span class="wpcf7-form-control-wrap" data-name="model"><select class="wpcf7-form-control wpcf7-select form-control" name="model"><option value="">Choisissez votre modèle</option><option value="Pulsar N125">Pulsar N125</option><option value="Pulsar N250">Pulsar N250</option><option value="Pulsar NS 400Z">Pulsar NS 400Z</option></select></span></p></div>
-		<div class="form-group"><p><input class="wpcf7-form-control wpcf7-text form-control" placeholder="Prénom" value="" type="text" name="name" maxlength="400" autocomplete="off" /></p></div>
-		<div class="form-group"><p><input class="wpcf7-form-control wpcf7-text form-control" placeholder="Nom" value="" type="text" name="surname" maxlength="400" autocomplete="off" /></p></div>
+		<div class="form-group"><p><input class="wpcf7-form-control wpcf7-text form-control" placeholder="Nom complet" value="" type="text" name="name" maxlength="400" autocomplete="off" /></p></div>
 		<div class="form-group"><p><input class="wpcf7-form-control wpcf7-tel form-control" placeholder="Téléphone / WhatsApp" value="" type="tel" inputmode="tel" name="telephone" maxlength="400" autocomplete="off" /></p></div>
-		<div class="form-group"><p><input class="wpcf7-form-control wpcf7-text form-control" placeholder="Ville" value="" type="text" name="ville" maxlength="120" autocomplete="off" /></p></div>
 		<p class="tr-field-error" id="trErr1" role="alert" hidden></p>
 		<div class="tr-nav"><button type="button" class="wpcf7-form-control btn-submit tr-grow" id="trNext1"><span>Continuer</span><svg class="tr-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 	</div>
 
-	<!-- Étape 2 — Délai -->
+	<!-- 2 — Confirmation du numéro -->
 	<div class="fstep" data-step="2" hidden>
-		<span class="q-l">Dans combien de temps voulez-vous rouler avec votre moto ?</span>
-		<div class="opts">
-			<label class="opt"><input type="radio" name="timeline" value="Cette semaine"><span>Cette semaine</span></label>
-			<label class="opt"><input type="radio" name="timeline" value="Ce mois-ci"><span>Ce mois-ci</span></label>
-			<label class="opt"><input type="radio" name="timeline" value="Dans 1 à 3 mois"><span>Dans 1 à 3 mois</span></label>
-			<label class="opt"><input type="radio" name="timeline" value="Je me renseigne"><span>Je me renseigne</span></label>
-		</div>
-		<p class="tr-field-error" id="trErr2" role="alert" hidden>Veuillez choisir une réponse.</p>
-		<div class="tr-nav"><button type="button" class="f-back">&larr; Retour</button></div>
+		<span class="q-l">C'est bien votre numéro ?</span>
+		<p style="margin:0 0 4px;font:600 14px/1.4 system-ui,sans-serif;color:#5a6472">Notre équipe vous appellera sur :</p>
+		<p style="margin:0 0 4px;font:800 26px/1.2 system-ui,sans-serif;color:#0d1422;letter-spacing:.01em"><bdi id="qPhone" class="q-phone">—</bdi></p>
+		<button type="button" class="f-edit" id="trEditPhone">Modifier le numéro</button>
+		<p class="tr-field-error" id="trErr2" role="alert" hidden></p>
+		<div class="tr-nav"><button type="button" class="f-back">&larr; Retour</button><button type="button" class="wpcf7-form-control btn-submit tr-grow" id="trConfirmNum"><span>Oui, c'est correct</span><svg class="tr-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 	</div>
 
-	<!-- Étape 3 — Joignable -->
+	<!-- 3 — Quand -->
 	<div class="fstep" data-step="3" hidden>
-		<span class="q-l">Êtes-vous joignable sur ce numéro ? <bdi class="q-phone" id="qPhone"></bdi></span>
+		<span class="q-l">Quand voulez-vous acheter votre moto ?</span>
 		<div class="opts">
-			<label class="opt"><input type="radio" name="joignable" value="Appel"><span>Oui, par appel</span></label>
-			<label class="opt"><input type="radio" name="joignable" value="WhatsApp"><span>Oui, sur WhatsApp</span></label>
-			<label class="opt"><input type="radio" name="joignable" value="Appel + WhatsApp"><span>Les deux</span></label>
+			<label class="opt"><input type="radio" name="timeline" value="Ce mois-ci"><span>Ce mois-ci</span></label>
+			<label class="opt"><input type="radio" name="timeline" value="Dans 3 mois"><span>Dans 3 mois</span></label>
+			<label class="opt"><input type="radio" name="timeline" value="Je veux un essai d'abord"><span>Je veux un essai d'abord</span></label>
 		</div>
 		<p class="tr-field-error" id="trErr3" role="alert" hidden>Veuillez choisir une réponse.</p>
-		<button type="button" class="f-edit" id="trEditPhone">Modifier le numéro</button>
 		<div class="tr-nav"><button type="button" class="f-back">&larr; Retour</button></div>
 	</div>
 
-	<!-- Étape 4 — Paiement -->
+	<!-- 4 — Paiement -->
 	<div class="fstep" data-step="4" hidden>
 		<span class="q-l">Au comptant ou à crédit ?</span>
 		<div class="opts">
@@ -845,11 +839,11 @@ src="https://www.facebook.com/tr?id=1438254284514631&ev=PageView&noscript=1"/></
 		<div class="tr-nav"><button type="button" class="f-back">&larr; Retour</button></div>
 	</div>
 
-	<!-- Étape 5 — Finale (fin = déclenche le pixel) -->
+	<!-- 5 — Ville (fin = déclenche le pixel) -->
 	<div class="fstep" data-step="5" hidden>
-		<label class="q-l" for="trExp">Avez-vous déjà conduit une moto ? Dites-nous ce que vous recherchez.</label>
-		<p><textarea class="wpcf7-form-control form-control" id="trExp" name="exp" rows="3" placeholder="Ex. : jamais conduit, je cherche une moto fiable pour le travail…"></textarea></p>
-		<p class="tr-field-error" id="trErr5" role="alert" hidden>Dites-nous un mot, ça nous aide à mieux vous accompagner.</p>
+		<label class="q-l" for="trVille">Vous êtes dans quelle ville ?</label>
+		<div class="form-group"><p><input class="wpcf7-form-control wpcf7-text form-control" id="trVille" placeholder="Votre ville" value="" type="text" name="ville" maxlength="120" autocomplete="off" /></p></div>
+		<p class="tr-field-error" id="trErr5" role="alert" hidden>Entrez votre ville.</p>
 		<div class="tr-nav"><button type="button" class="f-back">&larr; Retour</button><button class="wpcf7-form-control wpcf7-submit has-spinner btn-submit tr-grow" type="submit"><span>Réserver mon essai</span><svg class="tr-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 	</div>
 </div><div class="wpcf7-response-output" aria-hidden="true"></div>
@@ -867,72 +861,66 @@ var rad=function(n){var el=f.querySelector('input[name='+n+']:checked');return e
 var LAST=5,step=1,step1Saved=false,savedPhone='';
 var stepN=document.getElementById('stepN'),stepFill=document.getElementById('stepFill');
 var sitBox=document.getElementById('trSituation'),sitSel=document.getElementById('trSituationSelect');
-var modelSel=f.querySelector('select[name=model]'),wanted=new URLSearchParams(location.search).get('model');
-if(wanted&&modelSel){for(var i=0;i<modelSel.options.length;i++){if(modelSel.options[i].value===wanted){modelSel.selectedIndex=i;break;}}}
+var mh=f.querySelector('input[name=model]'),wm=new URLSearchParams(location.search).get('model');
+if(mh&&wm)mh.value=wm;
 function err(id,msg){var el=document.getElementById(id);if(el){el.hidden=!msg;if(msg)el.textContent=msg;}}
 function isCredit(){return /cr[ée]dit/i.test(rad('payment')||'');}
 function showStep(n){step=n;
 [].forEach.call(f.querySelectorAll('.fstep'),function(el){el.hidden=(parseInt(el.getAttribute('data-step'),10)!==n);});
 if(stepN)stepN.textContent=n;if(stepFill)stepFill.style.width=(n*100/LAST)+'%';
-if(n===3){var q=document.getElementById('qPhone');if(q)q.textContent=val('telephone');}
+if(n===2){var q=document.getElementById('qPhone');if(q)q.textContent=val('telephone')||'—';}
 try{f.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}}
-/* CRM note for the team (French). 🔥 = urgent (cette semaine). */
-function note(done){var tl=rad('timeline'),pay=rad('payment'),sit=val('situation_pro'),exp=val('exp'),parts=[];
-if(tl)parts.push('📅 Délai: '+tl);
+function note(done){var tl=rad('timeline'),pay=rad('payment'),sit=val('situation_pro'),parts=[];
+if(tl)parts.push('📅 '+tl);
 if(pay)parts.push('💳 '+pay+(sit?(' ('+sit+')'):''));
 var fix=(savedPhone&&val('telephone').replace(/\D/g,'')!==savedPhone.replace(/\D/g,''))?('\n📱 Numéro corrigé: '+val('telephone')):'';
 if(!done)return '⏸ Formulaire incomplet (étape '+step+'/'+LAST+')'+(parts.length?' · '+parts.join(' · '):'')+fix;
-return (tl==='Cette semaine'?'🔥 ':'')+parts.join(' · ')+fix+(exp?('\n✍️ '+exp):'');}
+return (tl==='Ce mois-ci'?'🔥 ':'')+parts.join(' · ')+fix;}
 function saveStep1(){if(step1Saved)return;var phone=val('telephone');if(!phone)return;step1Saved=true;savedPhone=phone;
-try{if(window.bjSaveLead)bjSaveLead({nom:(val('name')+' '+val('surname')).trim(),telephone:phone,modele:val('model'),ville:val('ville'),note:note(false)});}catch(e){}}
+try{if(window.bjSaveLead)bjSaveLead({nom:val('name'),telephone:phone,modele:val('model'),note:note(false)});}catch(e){}}
 function enrich(extra){try{if(window.bjUpdateLead){var o={telephone:val('telephone'),note:note(false)};if(extra)for(var k in extra)o[k]=extra[k];bjUpdateLead(o);}}catch(e){}}
 function next1(){
-if(val('name').length<2||val('surname').length<1){err('trErr1','Entrez votre prénom et votre nom.');return;}
+if(val('name').length<2){err('trErr1','Entrez votre nom complet.');return;}
 if(val('telephone').replace(/\D/g,'').length<9){err('trErr1','Entrez un numéro de téléphone valide.');return;}
-if(val('ville').length<2){err('trErr1','Entrez votre ville.');return;}
-if(!val('model')){err('trErr1','Choisissez votre modèle.');return;}
 err('trErr1','');
-if(!step1Saved)saveStep1();else if(val('telephone')!==savedPhone)enrich();
+if(!step1Saved)saveStep1();else if(val('telephone')!==savedPhone){savedPhone=val('telephone');enrich();}
 showStep(2);}
 var b1=document.getElementById('trNext1');if(b1)b1.addEventListener('click',next1);
+var bc=document.getElementById('trConfirmNum');if(bc)bc.addEventListener('click',function(){showStep(3);});
 var ep=document.getElementById('trEditPhone');if(ep)ep.addEventListener('click',function(){showStep(1);var t=f.querySelector('[name=telephone]');if(t){try{t.focus();t.select();}catch(e){}}});
 [].forEach.call(f.querySelectorAll('.f-back'),function(b){b.addEventListener('click',function(){showStep(Math.max(1,step-1));});});
-/* One tap on a radio moves to the next step (credit waits for the situation select). */
-var NEXT={timeline:3,joignable:4,payment:5};
+var NEXT={timeline:4,payment:5};
 f.addEventListener('click',function(e){
 if(!e.target.matches||!e.target.matches('input[type=radio]'))return;
-var name=e.target.name;if(!NEXT[name])return;err('trErr'+step,'');
-if(name==='joignable')enrich({contact_pref:e.target.value});else enrich();
+var name=e.target.name;if(!NEXT[name])return;err('trErr'+step,'');enrich();
 if(name==='payment'){if(isCredit()){if(sitBox)sitBox.hidden=false;return;}else{if(sitBox)sitBox.hidden=true;if(sitSel)sitSel.value='';}}
 var nx=NEXT[name];setTimeout(function(){if(step===nx-1)showStep(nx);},260);});
 if(sitSel)sitSel.addEventListener('change',function(){if(sitSel.value){enrich({situation_pro:sitSel.value});setTimeout(function(){if(step===4)showStep(5);},220);}});
-/* Final submit */
 f.addEventListener('submit',function(e){e.preventDefault();
 if(step===1)return next1();
 if(step!==LAST)return;
-if(!rad('timeline')){showStep(2);return err('trErr2','Veuillez choisir une réponse.');}
-if(!rad('joignable')){showStep(3);return err('trErr3','Veuillez choisir une réponse.');}
+if(!rad('timeline')){showStep(3);return err('trErr3','Veuillez choisir une réponse.');}
 if(!rad('payment')){showStep(4);return err('trErr4','Veuillez choisir une réponse.');}
 if(isCredit()&&!val('situation_pro')){showStep(4);return err('trErr4','Indiquez votre situation professionnelle.');}
-if(!val('exp')){return err('trErr5','Dites-nous un mot, ça nous aide à mieux vous accompagner.');}
+if(val('ville').length<2){return err('trErr5','Entrez votre ville.');}
 err('trErr5','');
 var out=f.querySelector('.wpcf7-response-output'),btn=f.querySelector('.wpcf7-submit');if(btn)btn.disabled=true;
 emailjs.sendForm("service_8i4jue1","template_rpnvap9",f)
 .then(function(){
-var phone=val('telephone'),model=val('model'),ville=val('ville'),pay=rad('payment'),sit=val('situation_pro'),jo=rad('joignable');
-/* Pixel fires ONLY here, at the end of the 5-step form: Meta counts & optimises toward finishers. */
+var phone=val('telephone'),model=val('model'),ville=val('ville'),pay=rad('payment'),sit=val('situation_pro');
 if(window.fbq)fbq('track','Lead');
-try{if(window.bjUpdateLead)bjUpdateLead({telephone:phone,modele:model,ville:ville,paiement:pay,situation_pro:sit,contact_pref:jo,note:note(true)});}catch(e){}
-try{if(!step1Saved&&window.bjSaveLead)bjSaveLead({nom:(val('name')+' '+val('surname')).trim(),telephone:phone,modele:model,ville:ville,paiement:pay,situation_pro:sit,note:note(true)});}catch(e){}
-var nm=(val('name')+' '+val('surname')).trim(),m='Bonjour'+(nm?', je suis '+nm+'.':'.');
+try{if(window.bjUpdateLead)bjUpdateLead({telephone:phone,modele:model,ville:ville,paiement:pay,situation_pro:sit,note:note(true)});}catch(e){}
+try{if(!step1Saved&&window.bjSaveLead)bjSaveLead({nom:val('name'),telephone:phone,modele:model,ville:ville,paiement:pay,situation_pro:sit,note:note(true)});}catch(e){}
+var nm=val('name'),m='Bonjour'+(nm?', je suis '+nm+'.':'.');
 if(model)m+=" Je suis intéressé(e) par la "+model+".";if(ville)m+=' Ville : '+ville+'.';if(phone)m+=' 📞 '+phone+'.';
 var wl=document.getElementById('trConfirmWa');if(wl)wl.href='https://wa.me/212632943921?text='+encodeURIComponent(m);
-f.reset();step1Saved=false;savedPhone='';if(sitBox)sitBox.hidden=true;showStep(1);
+f.reset();step1Saved=false;savedPhone='';if(sitBox)sitBox.hidden=true;if(mh&&wm)mh.value=wm;showStep(1);
 var fields=f.querySelector('.custom-cf7-form'),done=document.getElementById('trConfirm');
 if(out){out.setAttribute('aria-hidden','true');out.style.cssText='';out.textContent='';}
 if(fields&&done){fields.hidden=true;done.hidden=false;var t=done.querySelector('.tr-confirm-title');if(t){try{t.focus({preventScroll:true});}catch(e){}}done.scrollIntoView({behavior:'smooth',block:'center'});}})
 .catch(function(){if(out){out.setAttribute('aria-hidden','false');out.style.cssText='display:block;color:#c00;margin-top:12px;';out.textContent="Une erreur s'est produite. Réessayez ou contactez-nous sur WhatsApp.";}})
 .finally(function(){if(btn)btn.disabled=false;});});
+showStep(1);
 showStep(1);
 var wa=document.getElementById('trConfirmWa');
 if(wa){wa.addEventListener('click',function(){if(window.fbq)fbq('track','Contact');});}
