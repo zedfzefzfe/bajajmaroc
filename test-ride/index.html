@@ -833,7 +833,7 @@ src="https://www.facebook.com/tr?id=1438254284514631&ev=PageView&noscript=1"/></
 		</div>
 		<div id="trSituation" hidden style="margin-top:16px">
 			<span class="q-l" style="font-size:15px">Votre situation professionnelle</span>
-			<p><span class="wpcf7-form-control-wrap" data-name="situation_pro"><select class="wpcf7-form-control wpcf7-select form-control" id="trSituationSelect" name="situation_pro"><option value="">— Sélectionnez —</option><option value="Salarié CDI (plus d’1 an)">Salarié CDI (plus d’1 an)</option><option value="Salarié CDD">Salarié CDD</option><option value="Auto-entrepreneur">Auto-entrepreneur</option><option value="Chef d’entreprise / Société">Chef d’entreprise / Société</option><option value="Retraité">Retraité</option><option value="Militaire / Forces auxiliaires">Militaire / Forces auxiliaires</option><option value="Secteur informel">Secteur informel</option><option value="Autre">Autre</option></select></span></p>
+			<p><span class="wpcf7-form-control-wrap" data-name="situation_pro"><select class="wpcf7-form-control wpcf7-select form-control" id="trSituationSelect" name="situation_pro"><option value="">— Sélectionnez —</option><option value="Salarié CDI (plus d’1 an)">Salarié CDI (plus d’1 an)</option><option value="Salarié CDD">Salarié CDD</option><option value="Auto-entrepreneur">Auto-entrepreneur</option><option value="Chef d’entreprise / Société">Chef d’entreprise / Société</option><option value="Auto-école">Auto-école</option><option value="Retraité">Retraité</option><option value="Militaire / Forces auxiliaires">Militaire / Forces auxiliaires</option><option value="Secteur informel">Secteur informel</option><option value="Autre">Autre</option></select></span></p>
 		</div>
 		<p class="tr-field-error" id="trErr4" role="alert" hidden>Veuillez répondre.</p>
 		<div class="tr-nav"><button type="button" class="f-back">&larr; Retour</button></div>
@@ -881,6 +881,10 @@ return (tl==='Ce mois-ci'?'🔥 ':'')+parts.join(' · ')+fix;}
 function saveStep1(){if(step1Saved)return;var phone=val('telephone');if(!phone)return;step1Saved=true;savedPhone=phone;
 try{if(window.bjSaveLead)bjSaveLead({id:leadId,nom:val('name'),telephone:phone,modele:val('model'),notes:note(false)});}catch(e){}}
 function enrich(){if(!step1Saved)return;try{if(window.bjFormProgress)bjFormProgress({id:leadId,notes:note(false),ville:val('ville'),paiement:rad('payment'),situation_pro:val('situation_pro')});}catch(e){}}
+// Only count a finished lead as a Meta "Lead" when it's worth optimizing for:
+// cash buyers always; credit buyers unless their status is unbankable
+// (militaire / forces auxiliaires, secteur informel, autre). CRM still saves everyone.
+function fires(pay,sit){if(/comptant/i.test(pay||''))return true;sit=sit||'';if(!sit)return false;if(/militaire|informel/i.test(sit)||sit==='Autre')return false;return true;}
 function next1(){
 if(!val('model')){err('trErr1','Choisissez votre mod\u00e8le.');return;}
 if(val('name').length<2){err('trErr1','Entrez votre nom complet.');return;}
@@ -911,7 +915,7 @@ var out=f.querySelector('.wpcf7-response-output'),btn=f.querySelector('.wpcf7-su
 emailjs.sendForm("service_8i4jue1","template_rpnvap9",f)
 .then(function(){
 var phone=val('telephone'),model=val('model'),ville=val('ville'),pay=rad('payment'),sit=val('situation_pro');
-if(window.fbq)fbq('track','Lead');
+if(window.fbq&&fires(pay,sit))fbq('track','Lead');
 try{if(step1Saved&&window.bjFormProgress)bjFormProgress({id:leadId,notes:note(true),ville:ville,paiement:pay,situation_pro:sit});}catch(e){}
 try{if(!step1Saved&&window.bjSaveLead)bjSaveLead({id:leadId,nom:val('name'),telephone:phone,modele:model,ville:ville,paiement:pay,situation_pro:sit,notes:note(true)});}catch(e){}
 var nm=val('name'),m='Bonjour'+(nm?', je suis '+nm+'.':'.');
