@@ -883,9 +883,10 @@ function saveStep1(){if(step1Saved)return;var phone=val('telephone');if(!phone)r
 try{if(window.bjSaveLead)bjSaveLead({id:leadId,nom:val('name'),telephone:phone,modele:val('model'),notes:note(false)});}catch(e){}}
 function enrich(){if(!step1Saved)return;try{if(window.bjFormProgress)bjFormProgress({id:leadId,notes:note(false),ville:val('ville'),paiement:rad('payment'),situation_pro:val('situation_pro')});}catch(e){}}
 // Only count a finished lead as a Meta "Lead" when it's worth optimizing for:
-// cash buyers always; credit buyers unless their status is unbankable
-// (militaire / forces auxiliaires, secteur informel, autre). CRM still saves everyone.
-function fires(pay,sit){if(/comptant/i.test(pay||''))return true;sit=sit||'';if(!sit)return false;if(/militaire|informel/i.test(sit)||sit==='Autre')return false;return true;}
+// cash buyers always; credit buyers unless their status can't get credit here
+// (militaire / forces auxiliaires). Informel and Autre fire for now — start loose,
+// tighten with data later. CRM still saves everyone.
+function fires(pay,sit){if(/comptant/i.test(pay||''))return true;sit=sit||'';if(!sit)return false;if(/militaire/i.test(sit))return false;return true;}
 function next1(){
 if(!val('model')){err('trErr1','Choisissez votre mod\u00e8le.');return;}
 if(val('name').length<2){err('trErr1','Entrez votre nom complet.');return;}
