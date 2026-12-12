@@ -877,7 +877,7 @@ if(tl)parts.push('📅 '+tl);
 if(pay)parts.push('💳 '+pay+(sit?(' ('+sit+')'):''));
 var fix=(savedPhone&&val('telephone').replace(/\D/g,'')!==savedPhone.replace(/\D/g,''))?('\n📱 Numéro corrigé: '+val('telephone')):'';
 if(!done)return '⏸ Formulaire incomplet (étape '+step+'/'+LAST+')'+(parts.length?' · '+parts.join(' · '):'')+fix;
-if(!fires(pay,sit))return '⚠️ À vérifier l’éligibilité avec le commercial'+(parts.length?' · '+parts.join(' · '):'')+fix;
+if(!fires(pay,sit))return '⚠️ À vérifier l’éligibilité avec le commercial'+fix;
 return (tl==='Ce mois-ci'?'🔥 ':'')+parts.join(' · ')+fix;}
 function saveStep1(){if(step1Saved)return;var phone=val('telephone');if(!phone)return;step1Saved=true;savedPhone=phone;
 try{if(window.bjSaveLead)bjSaveLead({id:leadId,nom:val('name'),telephone:phone,modele:val('model'),notes:note(false)});}catch(e){}}
