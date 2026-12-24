@@ -7,6 +7,10 @@
    To add or fix a translation, edit the matching line below. */
 window.BJ_I18N = {
 t: {
+"Avez-vous le permis moto ?": { ar: "هل لديك رخصة قيادة الدراجة النارية؟", en: "Do you have a motorcycle licence?" },
+"En cours d'obtention": { ar: "في طور الحصول عليها", en: "Getting it now" },
+"Oui": { ar: "نعم", en: "Yes" },
+"Non": { ar: "لا", en: "No" },
 /* ── Header, menus, footer (every page) ── */
 "Home": { ar: "الرئيسية", fr: "Accueil" },
 "Motos": { ar: "الدراجات", en: "Motorcycles" },

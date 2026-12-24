@@ -202,9 +202,6 @@ body{background-color:var(--base-2);color:var(--contrast);}a{color:var(--accent)
     @media (max-width: 1040px) { .bjmega-drop { display: none !important; } }
     @media (max-width: 900px)  { .bjmega-grid { grid-template-columns: repeat(3, 1fr) !important; } }
     </style>
-<!-- EmailJS: client-side email for the test-ride forms -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script>window.emailjs && emailjs.init({ publicKey: "aZx0Zi9K5AAcRkQsH" });</script>
 <link rel="icon" href="/favicon.png" />
 <link rel="apple-touch-icon" href="/favicon.png" />
 <meta name="google-site-verification" content="ETfBmFFD0bK6a3AxZxMl6zMHSo-MOYqyh-lPM0KT4MQ" />
@@ -844,14 +841,16 @@ html body .custom-cf7-form .fstep{padding:16px!important}}
 		<div class="tr-nav"><button type="button" class="wpcf7-form-control btn-submit tr-grow" id="trNext1"><span>Continuer</span><svg class="tr-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 	</div>
 
-	<!-- 2 — Confirmation du numéro -->
+	<!-- 2 — Permis -->
 	<div class="fstep" data-step="2" hidden>
-		<span class="q-l">C'est bien votre numéro ?</span>
-		<p style="margin:0 0 4px;font:600 14px/1.4 system-ui,sans-serif;color:#5a6472">Notre équipe vous appellera sur :</p>
-		<p style="margin:0 0 4px;font:800 26px/1.2 system-ui,sans-serif;color:#0d1422;letter-spacing:.01em"><bdi id="qPhone" class="q-phone">—</bdi></p>
-		<button type="button" class="f-edit" id="trEditPhone">Modifier le numéro</button>
-		<p class="tr-field-error" id="trErr2" role="alert" hidden></p>
-		<div class="tr-nav"><button type="button" class="f-back">&larr; Retour</button><button type="button" class="wpcf7-form-control btn-submit tr-grow" id="trConfirmNum"><span>Oui, c'est correct</span><svg class="tr-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+		<span class="q-l">Avez-vous le permis moto ?</span>
+		<div class="opts">
+			<label class="opt"><input type="radio" name="permis" value="Oui"><span>Oui</span></label>
+			<label class="opt"><input type="radio" name="permis" value="En cours"><span>En cours d'obtention</span></label>
+			<label class="opt"><input type="radio" name="permis" value="Non"><span>Non</span></label>
+		</div>
+		<p class="tr-field-error" id="trErr2" role="alert" hidden>Veuillez choisir une réponse.</p>
+		<div class="tr-nav"><button type="button" class="f-back">&larr; Retour</button></div>
 	</div>
 
 	<!-- 3 — Quand -->
@@ -916,14 +915,14 @@ function isCredit(){return /cr[ée]dit/i.test(rad('payment')||'');}
 function showStep(n){step=n;
 [].forEach.call(f.querySelectorAll('.fstep'),function(el){el.hidden=(parseInt(el.getAttribute('data-step'),10)!==n);});
 if(stepN)stepN.textContent=n;if(stepFill)stepFill.style.width=(n*100/LAST)+'%';
-if(n===2){var q=document.getElementById('qPhone');if(q)q.textContent=val('telephone')||'—';}
 try{f.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}}
-function note(done){var tl=rad('timeline'),pay=rad('payment'),sit=val('situation_pro'),parts=[];
+function note(done){var tl=rad('timeline'),pay=rad('payment'),sit=val('situation_pro'),per=rad('permis'),parts=[];
+if(per)parts.push('🪪 Permis: '+per);
 if(tl)parts.push('📅 '+tl);
 if(pay)parts.push('💳 '+pay+(sit?(' ('+sit+')'):''));
 var fix=(savedPhone&&val('telephone').replace(/\D/g,'')!==savedPhone.replace(/\D/g,''))?('\n📱 Numéro corrigé: '+val('telephone')):'';
 if(!done)return '⏸ Formulaire incomplet (étape '+step+'/'+LAST+')'+(parts.length?' · '+parts.join(' · '):'')+fix;
-if(!fires(pay,sit))return '⚠️ À vérifier l’éligibilité avec le commercial'+fix;
+if(!fires(pay,sit))return '⚠️ À vérifier l’éligibilité avec le commercial'+(per?('\n🪪 Permis: '+per):'')+fix;
 return (tl==='Ce mois-ci'?'🔥 ':'')+parts.join(' · ')+fix;}
 function saveStep1(){if(step1Saved)return;var phone=val('telephone');if(!phone)return;step1Saved=true;savedPhone=phone;leadId=leadIdFor(phone);
 try{if(window.bjSaveLead)bjSaveLead({id:leadId,nom:val('name'),telephone:phone,modele:val('model'),notes:note(false)});}catch(e){}}
@@ -940,10 +939,8 @@ err('trErr1','');
 if(!step1Saved)saveStep1();else if(val('telephone')!==savedPhone){savedPhone=val('telephone');enrich();}
 showStep(2);}
 var b1=document.getElementById('trNext1');if(b1)b1.addEventListener('click',next1);
-var bc=document.getElementById('trConfirmNum');if(bc)bc.addEventListener('click',function(){showStep(3);});
-var ep=document.getElementById('trEditPhone');if(ep)ep.addEventListener('click',function(){showStep(1);var t=f.querySelector('[name=telephone]');if(t){try{t.focus();t.select();}catch(e){}}});
 [].forEach.call(f.querySelectorAll('.f-back'),function(b){b.addEventListener('click',function(){showStep(Math.max(1,step-1));});});
-var NEXT={timeline:4,payment:5};
+var NEXT={permis:3,timeline:4,payment:5};
 f.addEventListener('click',function(e){
 if(!e.target.matches||!e.target.matches('input[type=radio]'))return;
 var name=e.target.name;if(!NEXT[name])return;err('trErr'+step,'');enrich();
@@ -953,18 +950,20 @@ if(sitSel)sitSel.addEventListener('change',function(){if(sitSel.value){enrich({s
 f.addEventListener('submit',function(e){e.preventDefault();
 if(step===1)return next1();
 if(step!==LAST)return;
+if(!rad('permis')){showStep(2);return err('trErr2','Veuillez choisir une réponse.');}
 if(!rad('timeline')){showStep(3);return err('trErr3','Veuillez choisir une réponse.');}
 if(!rad('payment')){showStep(4);return err('trErr4','Veuillez choisir une réponse.');}
 if(isCredit()&&!val('situation_pro')){showStep(4);return err('trErr4','Indiquez votre situation professionnelle.');}
 if(val('ville').length<2){return err('trErr5','Entrez votre ville.');}
 err('trErr5','');
 var out=f.querySelector('.wpcf7-response-output'),btn=f.querySelector('.wpcf7-submit');if(btn)btn.disabled=true;
-emailjs.sendForm("service_8i4jue1","template_rpnvap9",f)
+// The CRM is the only destination. Success = the answers were saved there.
+var finish={id:leadId,nom:val('name'),telephone:val('telephone'),modele:val('model'),ville:val('ville'),paiement:rad('payment'),situation_pro:val('situation_pro'),notes:note(true)};
+Promise.resolve(window.bjFormProgress?(step1Saved?bjFormProgress(finish):bjSaveLead(finish)):false)
+.then(function(saved){if(saved===false)throw new Error('CRM save failed');})
 .then(function(){
 var phone=val('telephone'),model=val('model'),ville=val('ville'),pay=rad('payment'),sit=val('situation_pro');
 if(window.fbq&&fires(pay,sit))fbq('track','Lead');
-try{if(step1Saved&&window.bjFormProgress)bjFormProgress({id:leadId,notes:note(true),ville:ville,paiement:pay,situation_pro:sit});}catch(e){}
-try{if(!step1Saved&&window.bjSaveLead)bjSaveLead({id:leadId,nom:val('name'),telephone:phone,modele:model,ville:ville,paiement:pay,situation_pro:sit,notes:note(true)});}catch(e){}
 var nm=val('name'),m='Bonjour'+(nm?', je suis '+nm+'.':'.');
 if(model)m+=" Je suis intéressé(e) par la "+model+".";if(ville)m+=' Ville : '+ville+'.';if(phone)m+=' 📞 '+phone+'.';
 var wl=document.getElementById('trConfirmWa');if(wl)wl.href='https://wa.me/212632943921?text='+encodeURIComponent(m);

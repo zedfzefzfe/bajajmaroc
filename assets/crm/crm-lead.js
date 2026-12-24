@@ -107,11 +107,12 @@
   // id. The public site cannot UPDATE leads directly (insert-only), so this calls
   // a SECURITY DEFINER function (set_form_answers) that writes the note + the
   // qualification columns while the form is still unfinished. Fire-and-forget.
+  // Returns a promise: true if the answers were saved, false if not.
   window.bjFormProgress = function (lead) {
     try {
       if (SUPABASE_URL.indexOf('PASTE_') === 0 || !window.fetch) return;
       var id = ((lead && lead.id) || '').trim();
-      if (!id) return;
+      if (!id) return false;
       var body = {
         p_id: id,
         p_notes: (lead.notes != null ? String(lead.notes) : ''),
@@ -119,15 +120,16 @@
         p_paiement: (lead.paiement || null),
         p_situation: (lead.situation_pro || null)
       };
-      fetch(SUPABASE_URL + '/rest/v1/rpc/set_form_answers', {
+      return fetch(SUPABASE_URL + '/rest/v1/rpc/set_form_answers', {
         method: 'POST',
         keepalive: true,
         headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify(body)
       }).then(function (r) {
         if (!r.ok) r.text().then(function (t) { console.warn('CRM progress', r.status, t); });
-      }).catch(function (err) { console.warn('CRM progress', err); });
-    } catch (err) { console.warn('CRM progress', err); }
+        return r.ok;
+      }).catch(function (err) { console.warn('CRM progress', err); return false; });
+    } catch (err) { console.warn('CRM progress', err); return false; }
   };
 
   // Back-compat alias: older inline code may still call bjUpdateLead.
