@@ -789,13 +789,55 @@ src="https://www.facebook.com/tr?id=1438254284514631&ev=PageView&noscript=1"/></
 .custom-cf7-form .f-edit{background:none;border:0;color:var(--acc);font:600 14px/1 system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 0;display:inline-block;margin-top:14px}
 .custom-cf7-form .tr-field-error{color:#d33;font:500 13px/1.45 system-ui,sans-serif;margin:12px 0 0}
 </style>
+<style id="tr-redesign-css">
+/* Look only. !important on spacing because main.css resets margins/paddings. */
+html body .test-ride-container .form-section{flex:0 0 520px;padding:36px 40px 44px!important;background:#f5f7fb}
+html body .custom-cf7-form,html body .tr-confirm{max-width:440px}
+html body .custom-cf7-form .form-title{background:none!important;color:#0b1220!important;text-align:left;font:800 30px/1.15 'Lato',system-ui,sans-serif!important;padding:0!important;margin:0 0 20px!important;border-radius:0;letter-spacing:-.02em}
+html body .custom-cf7-form .form-title::after{content:"";display:block;width:44px;height:4px;border-radius:4px;background:#0056b3;margin-top:12px}
+html body .custom-cf7-form .f-prog{margin:0 0 18px!important;letter-spacing:.12em;color:#7b8798;line-height:1.4}
+html body .custom-cf7-form .f-prog>span{white-space:nowrap}
+html body .custom-cf7-form .f-track{height:6px;background:#e3e8f0}
+html body .custom-cf7-form .f-track>i{background:#0056b3;box-shadow:none}
+html body .custom-cf7-form .fstep{background:#fff;border:1px solid #e6eaf1;border-radius:20px;padding:22px!important;box-shadow:0 18px 40px -28px rgba(11,18,32,.35)}
+html body .custom-cf7-form .fstep[hidden]{display:none!important}
+html body .custom-cf7-form .fstep p{margin:0!important}
+html body .custom-cf7-form .form-group{margin:0 0 12px!important}
+html body .custom-cf7-form .q-l{margin:0 0 16px!important;font-size:20px}
+html body .custom-cf7-form #trSituation .q-l{margin:6px 0 10px!important}
+html body .custom-cf7-form input.form-control,html body .custom-cf7-form select.form-control{height:56px;border-radius:12px!important;background-color:#f7f9fc!important;font-size:16px!important}
+html body .custom-cf7-form input.form-control:focus,html body .custom-cf7-form select.form-control:focus{background-color:#fff!important}
+html body .custom-cf7-form .opts{flex-direction:column}
+html body .custom-cf7-form .opt{flex:none;margin:0!important;display:block}
+html body .custom-cf7-form .opt span{justify-content:flex-start;gap:14px;padding:12px 18px!important;border-radius:14px;min-height:60px}
+html body .custom-cf7-form .opt span::before{content:"";width:18px;height:18px;flex:0 0 auto;border-radius:50%;border:2px solid #c5cedb;background:#fff}
+html body .custom-cf7-form .opt input:checked+span{background:#eef5ff;border-color:#0056b3;color:#0b1220;box-shadow:0 0 0 1px #0056b3}
+html body .custom-cf7-form .opt input:checked+span::before{border:6px solid #0056b3}
+html body .custom-cf7-form .btn-submit{min-height:56px;border-radius:12px!important;background:#0056b3!important;box-shadow:0 12px 24px -14px rgba(0,86,179,.9);padding:0 20px!important}
+html body .custom-cf7-form .btn-submit:hover{background:#004494!important}
+html body .custom-cf7-form .tr-nav{margin:18px 0 0!important}
+html body .custom-cf7-form .tr-field-error{margin:10px 0 0!important}
+/* Model cards (they fill the hidden model select) */
+html body .custom-cf7-form .tr-model-select{display:none}
+html body .custom-cf7-form .tr-models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px!important}
+html body .custom-cf7-form .tr-model{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 6px 10px!important;border:1.5px solid #e2e7ef!important;border-radius:14px!important;background:#fff!important;color:#0b1220!important;cursor:pointer;box-shadow:none;min-width:0;text-transform:none;letter-spacing:0}
+html body .custom-cf7-form .tr-model img{width:100%;aspect-ratio:4/3;object-fit:contain}
+html body .custom-cf7-form .tr-model b{font:700 13px/1.2 system-ui,sans-serif}
+html body .custom-cf7-form .tr-model[aria-pressed="true"]{border-color:#0056b3!important;background:#eef5ff!important;box-shadow:0 0 0 1px #0056b3}
+html body .custom-cf7-form .tr-model:focus-visible{outline:3px solid rgba(0,86,179,.35)}
+@media(max-width:992px){html body .test-ride-container .form-section{flex:none;padding:24px 16px 32px!important}
+html body .custom-cf7-form,html body .tr-confirm{margin:0 auto!important}
+html body .custom-cf7-form .form-title{font-size:26px!important}
+html body .custom-cf7-form .fstep{padding:16px!important}}
+</style>
 <div class="custom-cf7-form">
 	<p class="form-title">Réservez votre essai</p>
 	<div class="f-prog" aria-hidden="true"><span>Étape <b id="stepN">1</b> / 5</span><i class="f-track"><i id="stepFill"></i></i></div>
 
 	<!-- 1 — Contact -->
 	<div class="fstep" data-step="1">
-		<div class="form-group"><p><span class="wpcf7-form-control-wrap" data-name="model"><select class="wpcf7-form-control wpcf7-select form-control" name="model"><option value="">Choisissez votre modèle</option><option value="Pulsar N125">Pulsar N125</option><option value="Pulsar N250">Pulsar N250</option><option value="Pulsar NS 400Z">Pulsar NS 400Z</option></select></span></p></div>
+		<div class="tr-models" role="group" aria-label="Choisissez votre modèle"><button type="button" class="tr-model" data-model="Pulsar N125" aria-pressed="false"><img src="../wp-content/themes/bajaj-morocoo/images/4.jpg" alt="" width="200" height="150"><b>N125</b></button><button type="button" class="tr-model" data-model="Pulsar N250" aria-pressed="false"><img src="../wp-content/themes/bajaj-morocoo/images/3.jpg" alt="" width="200" height="150"><b>N250</b></button><button type="button" class="tr-model" data-model="Pulsar NS 400Z" aria-pressed="false"><img src="../wp-content/themes/bajaj-morocoo/images/1.jpg" alt="" width="200" height="150"><b>NS 400Z</b></button></div>
+		<div class="form-group tr-model-select"><p><span class="wpcf7-form-control-wrap" data-name="model"><select class="wpcf7-form-control wpcf7-select form-control" name="model"><option value="">Choisissez votre modèle</option><option value="Pulsar N125">Pulsar N125</option><option value="Pulsar N250">Pulsar N250</option><option value="Pulsar NS 400Z">Pulsar NS 400Z</option></select></span></p></div>
 		<div class="form-group"><p><input class="wpcf7-form-control wpcf7-text form-control" placeholder="Nom complet" value="" type="text" name="name" maxlength="400" autocomplete="off" /></p></div>
 		<div class="form-group"><p><input class="wpcf7-form-control wpcf7-tel form-control" placeholder="Téléphone / WhatsApp" value="" type="tel" inputmode="tel" name="telephone" maxlength="400" autocomplete="off" /></p></div>
 		<p class="tr-field-error" id="trErr1" role="alert" hidden></p>
@@ -953,6 +995,13 @@ e.preventDefault();
 }catch(err){/* keep the default link to the .vcf file */}
 });}
 })();
+</script>
+<script>
+/* Model cards only set the model select; form logic and tracking are in the script above. */
+(function(){var f=document.querySelector('form.wpcf7-form');if(!f)return;var sel=f.querySelector('[name=model]'),cards=f.querySelectorAll('.tr-model');
+function sync(){[].forEach.call(cards,function(c){c.setAttribute('aria-pressed',String(c.getAttribute('data-model')===sel.value));});}
+[].forEach.call(cards,function(c){c.addEventListener('click',function(){sel.value=c.getAttribute('data-model');sync();});});
+f.addEventListener('reset',function(){setTimeout(sync,0);});sync();})();
 </script>
 </form>
 </div>
