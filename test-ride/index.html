@@ -960,7 +960,9 @@ if(isCredit()&&!val('situation_pro')){showStep(4);return err('trErr4','Indiquez 
 if(val('ville').length<2){return err('trErr5','Entrez votre ville.');}
 err('trErr5','');
 var out=f.querySelector('.wpcf7-response-output'),btn=f.querySelector('.wpcf7-submit');if(btn)btn.disabled=true;
-emailjs.sendForm("service_8i4jue1","template_rpnvap9",f)
+// The email is only a notification: if it fails, still save the answers and track the lead.
+new Promise(function(ok){ok(emailjs.sendForm("service_8i4jue1","template_rpnvap9",f));})
+.catch(function(e){try{console.warn('Email notification failed',e&&(e.status+' '+e.text)||e);}catch(x){}})
 .then(function(){
 var phone=val('telephone'),model=val('model'),ville=val('ville'),pay=rad('payment'),sit=val('situation_pro');
 if(window.fbq&&fires(pay,sit))fbq('track','Lead');
