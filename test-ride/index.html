@@ -860,6 +860,10 @@ var val=function(n){var el=f.querySelector('[name='+n+']');return ((el&&el.value
 var rad=function(n){var el=f.querySelector('input[name='+n+']:checked');return el?el.value:'';};
 var LAST=5,step=1,step1Saved=false,savedPhone='';
 function uuid(){if(window.crypto&&crypto.randomUUID){try{return crypto.randomUUID();}catch(e){}}var a=(window.crypto&&crypto.getRandomValues)?crypto.getRandomValues(new Uint8Array(16)):null;if(!a){a=[];for(var i=0;i<16;i++)a[i]=Math.floor(Math.random()*256);}a[6]=(a[6]&0x0f)|0x40;a[8]=(a[8]&0x3f)|0x80;var h=[];for(var j=0;j<16;j++)h.push((a[j]+0x100).toString(16).slice(1));return h[0]+h[1]+h[2]+h[3]+'-'+h[4]+h[5]+'-'+h[6]+h[7]+'-'+h[8]+h[9]+'-'+h[10]+h[11]+h[12]+h[13]+h[14]+h[15];}
+function phoneKey(p){return String(p||'').replace(/\D/g,'').replace(/^00/,'').replace(/^212/,'').replace(/^0+/,'').slice(-9);}
+function cyrb(str,seed){var h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(var i=0,c;i<str.length;i++){c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return(h1>>>0).toString(16).padStart(8,'0')+(h2>>>0).toString(16).padStart(8,'0');}
+// Same phone + same day -> same id, so a repeat submission updates the one row instead of making a duplicate.
+function leadIdFor(phone){var k=phoneKey(phone);if(k.length<6)return uuid();var seed=k+'|'+new Date().toISOString().slice(0,10);var hx=cyrb(seed,1)+cyrb(seed,2);return hx.slice(0,8)+'-'+hx.slice(8,12)+'-4'+hx.slice(13,16)+'-'+(((parseInt(hx[16],16)&0x3)|0x8).toString(16))+hx.slice(17,20)+'-'+hx.slice(20,32);}
 var leadId=uuid();
 var stepN=document.getElementById('stepN'),stepFill=document.getElementById('stepFill');
 var sitBox=document.getElementById('trSituation'),sitSel=document.getElementById('trSituationSelect');
@@ -879,14 +883,13 @@ var fix=(savedPhone&&val('telephone').replace(/\D/g,'')!==savedPhone.replace(/\D
 if(!done)return '⏸ Formulaire incomplet (étape '+step+'/'+LAST+')'+(parts.length?' · '+parts.join(' · '):'')+fix;
 if(!fires(pay,sit))return '⚠️ À vérifier l’éligibilité avec le commercial'+fix;
 return (tl==='Ce mois-ci'?'🔥 ':'')+parts.join(' · ')+fix;}
-function saveStep1(){if(step1Saved)return;var phone=val('telephone');if(!phone)return;step1Saved=true;savedPhone=phone;
+function saveStep1(){if(step1Saved)return;var phone=val('telephone');if(!phone)return;step1Saved=true;savedPhone=phone;leadId=leadIdFor(phone);
 try{if(window.bjSaveLead)bjSaveLead({id:leadId,nom:val('name'),telephone:phone,modele:val('model'),notes:note(false)});}catch(e){}}
 function enrich(){if(!step1Saved)return;try{if(window.bjFormProgress)bjFormProgress({id:leadId,notes:note(false),ville:val('ville'),paiement:rad('payment'),situation_pro:val('situation_pro')});}catch(e){}}
 // Only count a finished lead as a Meta "Lead" when it's worth optimizing for:
-// cash buyers always; credit buyers unless their status can't get credit here
-// (militaire / forces auxiliaires). Informel and Autre fire for now — start loose,
-// tighten with data later. CRM still saves everyone.
-function fires(pay,sit){if(/comptant/i.test(pay||''))return true;sit=sit||'';if(!sit)return false;if(/militaire/i.test(sit))return false;return true;}
+// cash buyers always; credit buyers unless their status rarely gets credit here
+// (militaire / forces auxiliaires, autre). Informel still fires. CRM still saves everyone.
+function fires(pay,sit){if(/comptant/i.test(pay||''))return true;sit=sit||'';if(!sit)return false;if(/militaire/i.test(sit)||sit==='Autre')return false;return true;}
 function next1(){
 if(!val('model')){err('trErr1','Choisissez votre mod\u00e8le.');return;}
 if(val('name').length<2){err('trErr1','Entrez votre nom complet.');return;}
