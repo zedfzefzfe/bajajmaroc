@@ -202,9 +202,6 @@ body{background-color:var(--base-2);color:var(--contrast);}a{color:var(--accent)
     @media (max-width: 1040px) { .bjmega-drop { display: none !important; } }
     @media (max-width: 900px)  { .bjmega-grid { grid-template-columns: repeat(3, 1fr) !important; } }
     </style>
-<!-- EmailJS: client-side email for the test-ride forms -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script>window.emailjs && emailjs.init({ publicKey: "aZx0Zi9K5AAcRkQsH" });</script>
 <link rel="icon" href="/favicon.png" />
 <link rel="apple-touch-icon" href="/favicon.png" />
 <meta name="google-site-verification" content="ETfBmFFD0bK6a3AxZxMl6zMHSo-MOYqyh-lPM0KT4MQ" />
@@ -960,14 +957,13 @@ if(isCredit()&&!val('situation_pro')){showStep(4);return err('trErr4','Indiquez 
 if(val('ville').length<2){return err('trErr5','Entrez votre ville.');}
 err('trErr5','');
 var out=f.querySelector('.wpcf7-response-output'),btn=f.querySelector('.wpcf7-submit');if(btn)btn.disabled=true;
-// The email is only a notification: if it fails, still save the answers and track the lead.
-new Promise(function(ok){ok(emailjs.sendForm("service_8i4jue1","template_rpnvap9",f));})
-.catch(function(e){try{console.warn('Email notification failed',e&&(e.status+' '+e.text)||e);}catch(x){}})
+// The CRM is the only destination. Success = the answers were saved there.
+var finish={id:leadId,nom:val('name'),telephone:val('telephone'),modele:val('model'),ville:val('ville'),paiement:rad('payment'),situation_pro:val('situation_pro'),notes:note(true)};
+Promise.resolve(window.bjFormProgress?(step1Saved?bjFormProgress(finish):bjSaveLead(finish)):false)
+.then(function(saved){if(saved===false)throw new Error('CRM save failed');})
 .then(function(){
 var phone=val('telephone'),model=val('model'),ville=val('ville'),pay=rad('payment'),sit=val('situation_pro');
 if(window.fbq&&fires(pay,sit))fbq('track','Lead');
-try{if(step1Saved&&window.bjFormProgress)bjFormProgress({id:leadId,notes:note(true),ville:ville,paiement:pay,situation_pro:sit});}catch(e){}
-try{if(!step1Saved&&window.bjSaveLead)bjSaveLead({id:leadId,nom:val('name'),telephone:phone,modele:model,ville:ville,paiement:pay,situation_pro:sit,notes:note(true)});}catch(e){}
 var nm=val('name'),m='Bonjour'+(nm?', je suis '+nm+'.':'.');
 if(model)m+=" Je suis intéressé(e) par la "+model+".";if(ville)m+=' Ville : '+ville+'.';if(phone)m+=' 📞 '+phone+'.';
 var wl=document.getElementById('trConfirmWa');if(wl)wl.href='https://wa.me/212632943921?text='+encodeURIComponent(m);
