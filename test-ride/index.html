@@ -888,8 +888,8 @@ try{if(window.bjSaveLead)bjSaveLead({id:leadId,nom:val('name'),telephone:phone,m
 function enrich(){if(!step1Saved)return;try{if(window.bjFormProgress)bjFormProgress({id:leadId,notes:note(false),ville:val('ville'),paiement:rad('payment'),situation_pro:val('situation_pro')});}catch(e){}}
 // Only count a finished lead as a Meta "Lead" when it's worth optimizing for:
 // cash buyers always; credit buyers unless their status rarely gets credit here
-// (militaire / forces auxiliaires, autre). Informel still fires. CRM still saves everyone.
-function fires(pay,sit){if(/comptant/i.test(pay||''))return true;sit=sit||'';if(!sit)return false;if(/militaire/i.test(sit)||sit==='Autre')return false;return true;}
+// (militaire / forces auxiliaires, secteur informel, autre). CRM still saves everyone.
+function fires(pay,sit){if(/comptant/i.test(pay||''))return true;sit=sit||'';if(!sit)return false;if(/militaire|informel/i.test(sit)||sit==='Autre')return false;return true;}
 function next1(){
 if(!val('model')){err('trErr1','Choisissez votre mod\u00e8le.');return;}
 if(val('name').length<2){err('trErr1','Entrez votre nom complet.');return;}
