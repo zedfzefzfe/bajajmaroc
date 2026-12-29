@@ -923,18 +923,19 @@ if(pay)parts.push('💳 '+pay+(sit?(' ('+sit+')'):''));
 var fix=(savedPhone&&val('telephone').replace(/\D/g,'')!==savedPhone.replace(/\D/g,''))?('\n📱 Numéro corrigé: '+val('telephone')):'';
 if(!done)return '⏸ Formulaire incomplet (étape '+step+'/'+LAST+')'+(parts.length?' · '+parts.join(' · '):'')+fix;
 if(!eligible(pay,sit))return '⚠️ À vérifier l’éligibilité avec le commercial'+(per?('\n🪪 Permis: '+per):'')+fix;
-if(testOnly(tl))return '⚠️ À vérifier avec le lead\n'+parts.join(' · ')+fix;
+if(testOnly(tl)||noPermis(per))return '⚠️ À vérifier avec le lead\n'+parts.join(' · ')+fix;
 return (tl==='Ce mois-ci'?'🔥 ':'')+parts.join(' · ')+fix;}
 function saveStep1(){if(step1Saved)return;var phone=val('telephone');if(!phone)return;step1Saved=true;savedPhone=phone;leadId=leadIdFor(phone);
 try{if(window.bjSaveLead)bjSaveLead({id:leadId,nom:val('name'),telephone:phone,modele:val('model'),notes:note(false)});}catch(e){}}
 function enrich(){if(!step1Saved)return;try{if(window.bjFormProgress)bjFormProgress({id:leadId,notes:note(false),ville:val('ville'),paiement:rad('payment'),situation_pro:val('situation_pro')});}catch(e){}}
 // Only count a finished lead as a Meta "Lead" when it's worth optimizing for:
 // cash buyers always; credit buyers unless their status rarely gets credit here
-// (militaire / forces auxiliaires, secteur informel, autre). CRM still saves everyone.
+// (militaire / forces auxiliaires, CDD, secteur informel, autre). No licence = no Lead. CRM saves everyone.
 function testOnly(tl){return /essai/i.test(tl||'');}
-function eligible(pay,sit){if(/comptant/i.test(pay||''))return true;sit=sit||'';if(!sit)return false;if(/militaire|informel/i.test(sit)||sit==='Autre')return false;return true;}
+function noPermis(per){return per==='Non';}
+function eligible(pay,sit){if(/comptant/i.test(pay||''))return true;sit=sit||'';if(!sit)return false;if(/militaire|informel|cdd/i.test(sit)||sit==='Autre')return false;return true;}
 // Someone who only wants a test ride first is saved in the CRM but not sent to Meta.
-function fires(pay,sit,tl){return !testOnly(tl)&&eligible(pay,sit);}
+function fires(pay,sit,tl,per){return !noPermis(per)&&!testOnly(tl)&&eligible(pay,sit);}
 function next1(){
 if(!val('model')){err('trErr1','Choisissez votre mod\u00e8le.');return;}
 if(val('name').length<2){err('trErr1','Entrez votre nom complet.');return;}
@@ -967,7 +968,7 @@ Promise.resolve(window.bjFormProgress?(step1Saved?bjFormProgress(finish):bjSaveL
 .then(function(saved){if(saved===false)throw new Error('CRM save failed');})
 .then(function(){
 var phone=val('telephone'),model=val('model'),ville=val('ville'),pay=rad('payment'),sit=val('situation_pro');
-if(window.fbq&&fires(pay,sit,rad('timeline')))fbq('track','Lead');
+if(window.fbq&&fires(pay,sit,rad('timeline'),rad('permis')))fbq('track','Lead');
 var nm=val('name'),m='Bonjour'+(nm?', je suis '+nm+'.':'.');
 if(model)m+=" Je suis intéressé(e) par la "+model+".";if(ville)m+=' Ville : '+ville+'.';if(phone)m+=' 📞 '+phone+'.';
 var wl=document.getElementById('trConfirmWa');if(wl)wl.href='https://wa.me/212632943921?text='+encodeURIComponent(m);
