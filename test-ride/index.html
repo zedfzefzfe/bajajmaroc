@@ -970,7 +970,7 @@ Promise.resolve(window.bjFormProgress?(step1Saved?bjFormProgress(finish):bjSaveL
 var phone=val('telephone'),model=val('model'),ville=val('ville'),pay=rad('payment'),sit=val('situation_pro');
 if(window.fbq&&fires(pay,sit,rad('timeline'),rad('permis')))fbq('track','Lead');
 var nm=val('name'),m='Bonjour'+(nm?', je suis '+nm+'.':'.');
-if(model)m+=" Je suis intéressé(e) par la "+model+".";if(ville)m+=' Ville : '+ville+'.';if(phone)m+=' 📞 '+phone+'.';
+if(model)m+=" Je suis intéressé(e) par la "+model+".";if(ville)m+=' Ville : '+ville+'.';if(pay)m+=' Paiement : '+pay+'.';if(phone)m+=' 📞 '+phone+'.';
 var wl=document.getElementById('trConfirmWa');if(wl)wl.href='https://wa.me/212632943921?text='+encodeURIComponent(m);
 f.reset();step1Saved=false;savedPhone='';leadId=uuid();if(sitBox)sitBox.hidden=true;if(mh&&wm)mh.value=wm;showStep(1);
 var fields=f.querySelector('.custom-cf7-form'),done=document.getElementById('trConfirm');
