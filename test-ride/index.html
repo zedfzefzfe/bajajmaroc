@@ -935,7 +935,7 @@ function testOnly(tl){return /essai/i.test(tl||'');}
 function noPermis(per){return per==='Non';}
 function eligible(pay,sit){if(/comptant/i.test(pay||''))return true;sit=sit||'';if(!sit)return false;if(/militaire|informel|cdd/i.test(sit)||sit==='Autre')return false;return true;}
 // Someone who only wants a test ride first is saved in the CRM but not sent to Meta.
-function fires(pay,sit,tl,per){return !noPermis(per)&&!testOnly(tl)&&eligible(pay,sit);}
+function fires(pay,sit,per){return !noPermis(per)&&eligible(pay,sit);}
 function next1(){
 if(!val('model')){err('trErr1','Choisissez votre mod\u00e8le.');return;}
 if(val('name').length<2){err('trErr1','Entrez votre nom complet.');return;}
@@ -968,7 +968,7 @@ Promise.resolve(window.bjFormProgress?(step1Saved?bjFormProgress(finish):bjSaveL
 .then(function(saved){if(saved===false)throw new Error('CRM save failed');})
 .then(function(){
 var phone=val('telephone'),model=val('model'),ville=val('ville'),pay=rad('payment'),sit=val('situation_pro');
-if(window.fbq&&fires(pay,sit,rad('timeline'),rad('permis')))fbq('track','Lead');
+if(window.fbq&&fires(pay,sit,rad('permis')))fbq('track','Lead');
 var nm=val('name'),m='Bonjour'+(nm?', je suis '+nm+'.':'.');
 if(model)m+=" Je suis intéressé(e) par la "+model+".";if(ville)m+=' Ville : '+ville+'.';if(pay)m+=' Paiement : '+pay+'.';if(phone)m+=' 📞 '+phone+'.';
 var wl=document.getElementById('trConfirmWa');if(wl)wl.href='https://wa.me/212632943921?text='+encodeURIComponent(m);
